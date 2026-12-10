@@ -6,7 +6,6 @@
 // Songs: open the song in Spotify → Share → Copy Song Link.
 // The link looks like https://open.spotify.com/track/XXXXXXXX
 // Paste the XXXXXXXX part after "spotify:track:" below.
-// The current songs are placeholders just to test the player.
 // ─────────────────────────────────────────────────────────────
 
 window.PORTFOLIO = {
@@ -14,7 +13,7 @@ window.PORTFOLIO = {
 
   contact: [
     { label: "Email", href: "mailto:ss7017@columbia.edu" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/[your-handle]" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/shaina-sahu-32b330284/" },
     { label: "GitHub", href: "https://github.com/shainasahu" },
     { label: "Substack", href: "https://shainasahu.substack.com" },
   ],
@@ -28,7 +27,7 @@ window.PORTFOLIO = {
       // cover colours: background, text, pattern accent, record label
       colors: { bg: "#d98ca0", fg: "#fff4ef", accent: "#ffe0ea", label: "#f9d3de" },
       pattern: "dots",
-      song: { uri: "spotify:track:6dGnYIeXmHdcikdzNNDMm2", label: "[Your Edtech song]" },
+      song: { uri: "spotify:track:1VI29k31nGdasgJ8BBpPu8", label: "oh! carol · neil sedaka" },
       tracks: [
         {
           title: "Liana",
@@ -52,7 +51,7 @@ window.PORTFOLIO = {
       blurb: "Computer science at Columbia, in New York.",
       colors: { bg: "#6b4677", fg: "#fbeaff", accent: "#d9b8ea", label: "#d9b8ea" },
       pattern: "plaid",
-      song: { uri: "spotify:track:0VjIjW4GlUZAMYd2vXMi3b", label: "[Your Student song]" },
+      song: { uri: "spotify:track:4HgReMuQv5J6XgrVVBMMIp", label: "falling in love · no na" },
       tracks: [
         {
           title: "Columbia University",
@@ -81,7 +80,7 @@ window.PORTFOLIO = {
       blurb: "A YA fantasy novel, written when I was sixteen, and a newsletter now.",
       colors: { bg: "#f7eadf", fg: "#5b3a5e", accent: "#5b3a5e", label: "#b57fb8" },
       pattern: "lines",
-      song: { uri: "spotify:track:003vvx7Niy0yvhvHt4a68B", label: "[Your Writer song]" },
+      song: { uri: "spotify:track:2MIpkAQVJqQIDf9k4YWoHR", label: "past life · ariana grande" },
       tracks: [
         {
           title: "Pearls of Wisdom",
@@ -96,7 +95,7 @@ window.PORTFOLIO = {
         {
           title: "subpar substack",
           meta: "Newsletter",
-          notes: "[What you write about there.]",
+          notes: "Where I write about AI, tech, art and whatever else I'm thinking about.",
           links: [{ label: "Read on Substack", href: "https://shainasahu.substack.com" }],
         },
       ],
@@ -107,7 +106,7 @@ window.PORTFOLIO = {
       blurb: "Full-stack, AI/ML and voice: I like building things people actually use.",
       colors: { bg: "#3a2440", fg: "#fbe6ee", accent: "#f2a7c3", label: "#f2a7c3" },
       pattern: "grid",
-      song: { uri: "spotify:track:4cOdK2wGLETKBW3PvgPWqT", label: "[Your Engineer song]" },
+      song: { uri: "spotify:track:69kOkLUCkxIZYexIgSG8rq", label: "get lucky · daft punk" },
       tracks: [
         {
           title: "Columbia CS · AI Course Assistant",
