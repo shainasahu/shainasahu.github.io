@@ -95,30 +95,6 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 }
 @keyframes drip { to { top: 100%; } }
 
-/* ───────── section menu ───────── */
-
-.menu {
-  position: fixed;
-  top: 14px;
-  right: clamp(14px, 3vw, 36px);
-  z-index: 3;
-  display: flex;
-  gap: 2px;
-}
-.menu button {
-  background: none;
-  border: 0;
-  padding: 2px 12px 4px;
-  border-radius: 999px;
-  font-family: var(--hand);
-  font-size: 1.45rem;
-  color: var(--dim);
-  cursor: pointer;
-  transition: color .2s, background .2s;
-}
-.menu button:hover { color: var(--cream); }
-.menu button[aria-current="true"] { color: var(--plum); background: var(--pink); }
-
 /* ───────── contact ───────── */
 
 .contact {
@@ -270,14 +246,12 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 /* ───────── phones ───────── */
 
 @media (max-width: 700px) {
-  .menu { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); background: rgba(20, 12, 16, .65); border-radius: 999px; padding: 3px; backdrop-filter: blur(6px); }
-  .menu button { font-size: 1.3rem; padding: 0 10px 2px; }
   .contact { top: 12px; bottom: auto; left: auto; right: 16px; font-size: 1.15rem; gap: 12px; }
-  .scroll-cue { bottom: 72px; }
+  .scroll-cue { bottom: 28px; }
   .hero { top: 76px; }
   .panel {
     top: auto;
-    bottom: 64px;
+    bottom: 8px;
     left: 8px;
     right: 8px;
     width: auto;

@@ -27,13 +27,6 @@ const panel = $("#panel");
 const panelBody = $("#panel-body");
 const spotifyWrap = $("#spotify-wrap");
 
-// menu
-data.albums.forEach((a) =>
-  $("#menu").append(
-    h("button", { type: "button", "data-id": a.id, "aria-current": "false", onclick: () => selectAlbum(a.id, { scroll: true }) }, (a.menu || a.title).toLowerCase())
-  )
-);
-
 // contact
 $("#contact").append(
   ...data.contact.map((c) => h("a", { href: c.href, target: c.href.startsWith("mailto:") ? null : "_blank", rel: "noopener" }, c.label.toLowerCase()))
@@ -78,7 +71,6 @@ function selectAlbum(id, { scroll = false } = {}) {
   const album = data.albums.find((a) => a.id === id);
   if (!album) return;
   if (scroll) scrollToTop();
-  document.querySelectorAll("#menu button").forEach((b) => b.setAttribute("aria-current", String(b.dataset.id === id)));
   panel.hidden = false;
   if (state.current === album) return;
   state.current = album;
