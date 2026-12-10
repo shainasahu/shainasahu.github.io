@@ -27,7 +27,7 @@ window.PORTFOLIO = {
       years: "[years]",
       blurb: "[One or two lines on why you care about early education.]",
       // cover colours: background, text, pattern accent, record label
-      colors: { bg: "#e8664a", fg: "#fff6e8", accent: "#ffd166", label: "#ffd166" },
+      colors: { bg: "#d98ca0", fg: "#fff4ef", accent: "#ffe0ea", label: "#f9d3de" },
       pattern: "dots",
       song: { uri: "spotify:track:6dGnYIeXmHdcikdzNNDMm2", label: "[Your Educator song]" },
       tracks: [
@@ -57,7 +57,7 @@ window.PORTFOLIO = {
       title: "Student",
       years: "[years]",
       blurb: "[Where you study and what you're into.]",
-      colors: { bg: "#5b3e7a", fg: "#fbeaff", accent: "#e7b6ff", label: "#e7b6ff" },
+      colors: { bg: "#6b4677", fg: "#fbeaff", accent: "#d9b8ea", label: "#d9b8ea" },
       pattern: "plaid",
       song: { uri: "spotify:track:0VjIjW4GlUZAMYd2vXMi3b", label: "[Your Student song]" },
       tracks: [
@@ -86,7 +86,7 @@ window.PORTFOLIO = {
       title: "Writer",
       years: "[years]",
       blurb: "[What you write about.]",
-      colors: { bg: "#f6efe0", fg: "#23395b", accent: "#23395b", label: "#23395b" },
+      colors: { bg: "#f7eadf", fg: "#5b3a5e", accent: "#5b3a5e", label: "#b57fb8" },
       pattern: "lines",
       song: { uri: "spotify:track:003vvx7Niy0yvhvHt4a68B", label: "[Your Writer song]" },
       tracks: [
@@ -115,7 +115,7 @@ window.PORTFOLIO = {
       title: "Software Engineer",
       years: "[years]",
       blurb: "[The kind of engineering you like doing.]",
-      colors: { bg: "#13263f", fg: "#f7ecd4", accent: "#f2b134", label: "#f2b134" },
+      colors: { bg: "#3a2440", fg: "#fbe6ee", accent: "#f2a7c3", label: "#f2a7c3" },
       pattern: "grid",
       song: { uri: "spotify:track:4cOdK2wGLETKBW3PvgPWqT", label: "[Your Engineer song]" },
       tracks: [

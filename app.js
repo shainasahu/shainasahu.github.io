@@ -63,7 +63,7 @@
       c.setAttribute("cy", 200);
       c.setAttribute("r", r.toFixed(1));
       c.setAttribute("fill", "none");
-      c.setAttribute("stroke", band ? "#2a2a2a" : Math.round(r) % 2 ? "#1b1b1b" : "#151515");
+      c.setAttribute("stroke", band ? "#33282c" : Math.round(r) % 2 ? "#211a1d" : "#1a1416");
       c.setAttribute("stroke-width", band ? "1.6" : "0.9");
       grooves.append(c);
     }
@@ -74,10 +74,59 @@
       d.setAttribute("cx", (210 + Math.cos(a) * 158).toFixed(2));
       d.setAttribute("cy", (200 + Math.sin(a) * 158).toFixed(2));
       d.setAttribute("r", "1.3");
-      d.setAttribute("fill", "#5f5a52");
+      d.setAttribute("fill", i % 2 ? "#a77f86" : "#f6bccd");
       strobe.append(d);
     }
   })();
+
+  // ── fairy lights strung across the top of the room ──────────
+  function drawLights() {
+    const svg = $("#lights");
+    if (!svg) return;
+    const w = window.innerWidth;
+    svg.setAttribute("viewBox", `0 0 ${w} 74`);
+    svg.replaceChildren();
+    const colors = ["#ffd59e", "#f6bccd", "#e2c2f2", "#ffe7c2"];
+    const span = Math.max(220, w / Math.round(w / 300)); // one loop per ~300px
+    const top = 6;
+    const sag = 34;
+    let d = "";
+    const bulbs = [];
+    for (let x0 = -10; x0 < w + 10; x0 += span) {
+      const x1 = x0 + span;
+      d += `${d ? "" : `M${x0} ${top}`} Q${x0 + span / 2} ${top + sag * 2} ${x1} ${top} `;
+      for (let t = 0.12; t < 0.95; t += 0.19) {
+        // point on the quadratic curve
+        const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * (x0 + span / 2) + t ** 2 * x1;
+        const y = (1 - t) ** 2 * top + 2 * (1 - t) * t * (top + sag * 2) + t ** 2 * top;
+        bulbs.push([x, y]);
+      }
+    }
+    const wire = document.createElementNS(SVG_NS, "path");
+    wire.setAttribute("d", d);
+    wire.setAttribute("class", "wire");
+    svg.append(wire);
+    bulbs.forEach(([x, y], i) => {
+      const color = colors[i % colors.length];
+      const g = document.createElementNS(SVG_NS, "g");
+      if (i % 3 === 1) {
+        g.setAttribute("class", "twinkle");
+        g.style.animationDelay = `${(i * 0.37) % 3}s`;
+      }
+      g.innerHTML =
+        `<circle class="glow" cx="${x}" cy="${y + 9}" r="11" fill="${color}"/>` +
+        `<rect x="${x - 2.5}" y="${y - 1}" width="5" height="5" rx="1" fill="#2a1a12"/>` +
+        `<ellipse cx="${x}" cy="${y + 9}" rx="4.2" ry="6" fill="${color}"/>` +
+        `<ellipse cx="${x - 1.3}" cy="${y + 7}" rx="1.2" ry="2" fill="#fff" opacity=".7"/>`;
+      svg.append(g);
+    });
+  }
+  drawLights();
+  let lightsTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(lightsTimer);
+    lightsTimer = setTimeout(drawLights, 150);
+  });
 
   function setLabel(album) {
     $("#label").setAttribute("fill", album.colors.label);
@@ -101,7 +150,7 @@
   function readableOn(hex) {
     const n = parseInt(hex.replace("#", ""), 16);
     const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-    return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#2a211b" : "#fbf6ec";
+    return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#3a2230" : "#fbefe4";
   }
 
   // ── play state ───────────────────────────────────────────────
