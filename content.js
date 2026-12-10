@@ -113,6 +113,7 @@ window.PORTFOLIO = {
     {
       id: "engineer",
       title: "Software Engineer",
+      menu: "engineer", // shorter label for the menu
       years: "[years]",
       blurb: "[The kind of engineering you like doing.]",
       colors: { bg: "#3a2440", fg: "#fbe6ee", accent: "#f2a7c3", label: "#f2a7c3" },

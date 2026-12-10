@@ -1,19 +1,20 @@
-# Portfolio: the record player
+# portfolio: the cosy room
 
-Four records, four sides of me: Educator, Student, Writer, Software Engineer.
-Pick a record (click it or drag it onto the turntable), and the sleeve flips over to show the tracklist.
-Nothing plays until the visitor presses play.
+A dark, cosy 3D room at night: a window, a desk, a lamp, a turntable and four records.
+Scrolling swings the camera from the front of the room to straight above the desk.
+Click a record and it lands on the turntable and its liner notes open. Nothing plays until the visitor presses play.
 
-Plain HTML, CSS and JavaScript. No build step, no backend.
+Built with [three.js](https://threejs.org) (loaded from a CDN), plain HTML/CSS/JS. Every object and texture is drawn in code:
+no model files, no build step, no backend. All page text is lowercase.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `content.js` | **Everything you edit**: name, intro, contact links, the four albums, their songs and tracks |
-| `index.html` | Page structure and the turntable drawing (SVG) |
-| `style.css` | Look and layout (desktop, tablet, phone) |
-| `app.js` | Behaviour: loading records, flipping the sleeve, dragging, Spotify sync |
+| `content.js` | **Everything you edit**: name, contact links, the four albums, their songs and tracks |
+| `app.js` | The 3D room, the scroll camera, record moves, Spotify sync |
+| `style.css` | Text overlays, menu, liner-notes panel (desktop + phone) |
+| `index.html` | Page shell |
 
 ## Editing content
 
@@ -26,6 +27,7 @@ Open `content.js`. Replace anything in `[square brackets]`.
 - **Colours:** `colors.bg` is the cover background, `fg` the cover text, `accent` the pattern,
   `label` the colour of the record's centre label.
 - **Patterns:** `dots`, `plaid`, `lines` or `grid`.
+- **Menu label:** optional `menu` gives an album a shorter name in the menu.
 
 ## Preview on your computer
 

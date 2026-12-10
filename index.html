@@ -3,172 +3,46 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shaina Sahu · Portfolio</title>
-  <meta name="description" content="Four records, four sides of me: educator, student, writer, software engineer." />
+  <title>shaina sahu</title>
+  <meta name="description" content="hi! i'm shaina: educator, student, writer, software engineer." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%232a1a1e'/><circle cx='50' cy='50' r='18' fill='%23f6bccd'/><circle cx='50' cy='50' r='3' fill='%23eee'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-  <!-- cosy room: fairy lights, plant, books + mug (decorative) -->
-  <div class="room" aria-hidden="true">
-    <svg class="lights" id="lights"></svg>
+  <canvas id="scene" aria-hidden="true"></canvas>
 
-    <svg class="books" viewBox="0 0 220 170">
-      <g class="steam" fill="none" stroke="#f8e6da" stroke-width="3" stroke-linecap="round">
-        <path d="M150 52 q-8 -10 0 -20 q8 -10 0 -20" />
-        <path d="M162 54 q-8 -10 0 -20 q8 -10 0 -20" />
-        <path d="M174 52 q-8 -10 0 -20 q8 -10 0 -20" />
-      </g>
-      <!-- mug -->
-      <path d="M140 62 h46 v34 a14 14 0 0 1 -14 14 h-18 a14 14 0 0 1 -14 -14 Z" fill="#fbefe4" />
-      <path d="M186 70 a12 12 0 0 1 0 24" fill="none" stroke="#fbefe4" stroke-width="6" />
-      <path d="M163 90 c-6 -6 -12 -2 -8 3 l8 7 l8 -7 c4 -5 -2 -9 -8 -3 Z" fill="#e89ab3" />
-      <ellipse cx="163" cy="64" rx="22" ry="3" fill="#7a4a3a" />
-      <!-- book stack -->
-      <rect x="16" y="110" width="196" height="22" rx="3" fill="#6b4677" />
-      <rect x="16" y="117" width="196" height="3" fill="#d9b8ea" opacity=".6" />
-      <rect x="28" y="132" width="182" height="20" rx="3" fill="#e89ab3" />
-      <rect x="40" y="132" width="5" height="20" fill="#fbefe4" opacity=".7" />
-      <rect x="8" y="152" width="200" height="18" rx="3" fill="#efd9c3" />
-      <rect x="8" y="158" width="200" height="2" fill="#b17447" opacity=".5" />
-      <rect x="34" y="88" width="96" height="22" rx="3" fill="#b57fb8" transform="rotate(-4 82 99)" />
-      <rect x="48" y="93" width="40" height="3" rx="1.5" fill="#fbefe4" opacity=".8" transform="rotate(-4 82 99)" />
-    </svg>
-
-    <svg class="plant" viewBox="0 0 220 280">
-      <g fill="#7f9a6c">
-        <path d="M110 190 C 60 170, 20 120, 30 70 C 70 90, 100 140, 110 190 Z" />
-        <path d="M110 190 C 160 165, 205 120, 195 66 C 150 88, 120 140, 110 190 Z" fill="#6c8a5c" />
-        <path d="M110 190 C 90 130, 95 60, 120 18 C 140 70, 130 140, 110 190 Z" fill="#93ad7f" />
-        <path d="M110 190 C 70 160, 40 150, 8 150 C 30 180, 75 192, 110 190 Z" fill="#5f7d52" />
-        <path d="M110 190 C 150 160, 190 155, 214 160 C 190 186, 150 196, 110 190 Z" fill="#7f9a6c" />
-      </g>
-      <g fill="none" stroke="#4f6a44" stroke-width="2" stroke-linecap="round" opacity=".7">
-        <path d="M110 190 C 80 150, 50 110, 34 76" />
-        <path d="M110 190 C 140 150, 170 110, 190 72" />
-        <path d="M110 190 C 108 130, 112 70, 120 24" />
-      </g>
-      <!-- pot -->
-      <path d="M52 186 h116 l-14 92 h-88 Z" fill="#d98ca0" />
-      <rect x="46" y="180" width="128" height="18" rx="5" fill="#c97890" />
-      <path d="M72 226 q38 18 76 0" fill="none" stroke="#fbefe4" stroke-width="3" opacity=".6" />
-    </svg>
-  </div>
-
-  <header class="topbar">
-    <button class="name" id="home" type="button">Shaina Sahu</button>
-    <nav class="menu" id="menu" aria-label="Sections"></nav>
+  <header class="hero" id="hero">
+    <h1>hi! i'm shaina</h1>
+    <p>educator · student · writer · engineer</p>
   </header>
 
-  <main class="stage">
-    <!-- Record crate -->
-    <section class="crate" aria-label="Record crate">
-      <div class="crate-box">
-        <div class="crate-records" id="crate"></div>
-      </div>
-      <p class="hint" id="hint">Drag a record onto the turntable, or just click one.</p>
-    </section>
+  <div class="scroll-cue" id="scroll-cue" aria-hidden="true"><span></span></div>
 
-    <!-- Turntable -->
-    <section class="deck" aria-label="Turntable">
-      <div class="turntable is-empty" id="turntable">
-        <svg viewBox="0 0 500 400" role="img" aria-labelledby="tt-title">
-          <title id="tt-title">Turntable</title>
-          <defs>
-            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d29a68" />
-              <stop offset=".5" stop-color="#b17447" />
-              <stop offset="1" stop-color="#8a5331" />
-            </linearGradient>
-            <pattern id="grain" width="500" height="18" patternUnits="userSpaceOnUse">
-              <path d="M0 6 Q125 2 250 7 T500 5" stroke="#000" stroke-opacity=".07" fill="none" stroke-width="2" />
-              <path d="M0 14 Q160 17 300 12 T500 15" stroke="#fff" stroke-opacity=".05" fill="none" stroke-width="1.5" />
-            </pattern>
-            <radialGradient id="rim" cx=".5" cy=".5" r=".5">
-              <stop offset=".9" stop-color="#b48a86" />
-              <stop offset=".97" stop-color="#f3d9d3" />
-              <stop offset="1" stop-color="#9a6f6c" />
-            </radialGradient>
-            <linearGradient id="sheen-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity="0" />
-              <stop offset=".45" stop-color="#fff" stop-opacity=".13" />
-              <stop offset=".55" stop-color="#fff" stop-opacity="0" />
-              <stop offset=".8" stop-color="#fff" stop-opacity=".06" />
-              <stop offset="1" stop-color="#fff" stop-opacity="0" />
-            </linearGradient>
-            <clipPath id="vinyl-clip"><circle cx="210" cy="200" r="150" /></clipPath>
-          </defs>
+  <nav class="menu" id="menu" aria-label="sections"></nav>
 
-          <!-- plinth -->
-          <rect x="4" y="4" width="492" height="392" rx="24" fill="url(#wood)" />
-          <rect x="4" y="4" width="492" height="392" rx="24" fill="url(#grain)" />
-          <rect x="16" y="16" width="468" height="368" rx="16" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" />
+  <aside class="panel" id="panel" aria-live="polite" hidden>
+    <button class="panel-close" id="panel-close" type="button" aria-label="close">×</button>
+    <div class="panel-body" id="panel-body"></div>
+    <div class="spotify" id="spotify-wrap"><div id="spotify"></div></div>
+  </aside>
 
-          <!-- platter (spins) -->
-          <circle id="platter" cx="210" cy="200" r="162" fill="url(#rim)" />
-          <g id="spin">
-            <g id="strobe"></g>
-            <circle cx="210" cy="200" r="153" fill="#3b2634" />
-            <text id="empty-hint" x="210" y="250" text-anchor="middle">drop a record here</text>
-            <g id="drop">
-              <circle cx="210" cy="200" r="150" fill="#141012" />
-              <g id="grooves"></g>
-              <circle id="label" cx="210" cy="200" r="52" fill="#f2b134" />
-              <text id="label-name" x="210" y="168" text-anchor="middle">SHAINA SAHU</text>
-              <text id="label-title" x="210" y="204" text-anchor="middle"></text>
-              <text id="label-side" x="210" y="236" text-anchor="middle">SIDE A · 33⅓ RPM</text>
-            </g>
-          </g>
-          <!-- light reflection stays still while the record turns -->
-          <rect id="sheen" x="60" y="50" width="300" height="300" fill="url(#sheen-grad)" clip-path="url(#vinyl-clip)" />
-          <circle cx="210" cy="200" r="4.5" fill="#d9d4ca" stroke="#777" stroke-width="1" />
+  <footer class="contact" id="contact"></footer>
 
-          <!-- arm rest -->
-          <rect x="433" y="238" width="16" height="30" rx="4" fill="#5b3a3e" />
-
-          <!-- tonearm -->
-          <g id="tonearm">
-            <rect x="413" y="18" width="24" height="26" rx="5" fill="#e6c9bf" stroke="#8a6560" stroke-width="1.5" />
-            <circle cx="425" cy="64" r="24" fill="#f4e2da" stroke="#a17a74" stroke-width="2" />
-            <circle cx="425" cy="64" r="9" fill="#d29fb0" />
-            <path d="M425 64 L425 268 L412 296" stroke="#f8ece6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-            <path d="M425 64 L425 268 L412 296" stroke="#8d877d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".5" />
-            <rect x="398" y="288" width="24" height="30" rx="4" fill="#5b3a5e" transform="rotate(25 410 303)" />
-          </g>
-
-          <!-- controls -->
-          <circle id="led" cx="462" cy="352" r="5" />
-          <g id="playbtn" role="button" tabindex="0" aria-label="Play or pause" aria-pressed="false">
-            <circle cx="426" cy="352" r="18" fill="#fbefe4" stroke="#8a6560" stroke-width="2" />
-            <path id="playicon" d="M420 343 L434 352 L420 361 Z" fill="#5b3a5e" />
-          </g>
-          <text x="40" y="372" class="tt-brand">HI-FI · 33 · 45</text>
-        </svg>
-      </div>
-
-      <div class="now" aria-live="polite">
-        <p class="now-text" id="now-text">The turntable is empty.</p>
-      </div>
-      <div class="spotify" id="spotify-wrap" hidden>
-        <div id="spotify"></div>
-      </div>
-    </section>
-
-    <!-- Sleeve / liner notes -->
-    <section class="sleeve-panel" aria-label="Liner notes">
-      <div class="card" id="card">
-        <div class="face front" id="front"></div>
-        <div class="face back" id="back"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer" id="footer"></footer>
+  <!-- scrolling through this drives the camera -->
+  <div class="scroll-space" aria-hidden="true"></div>
 
   <script src="content.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
