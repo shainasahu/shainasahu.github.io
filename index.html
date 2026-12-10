@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shaina Sahu · Portfolio</title>
+  <meta name="description" content="Four records, four sides of me: educator, student, writer, software engineer." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23111'/><circle cx='50' cy='50' r='18' fill='%23f2b134'/><circle cx='50' cy='50' r='3' fill='%23eee'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="name" id="home" type="button">Shaina Sahu</button>
+    <nav class="menu" id="menu" aria-label="Sections"></nav>
+  </header>
+
+  <main class="stage">
+    <!-- Record crate -->
+    <section class="crate" aria-label="Record crate">
+      <div class="crate-box">
+        <div class="crate-records" id="crate"></div>
+      </div>
+      <p class="hint" id="hint">Drag a record onto the turntable, or just click one.</p>
+    </section>
+
+    <!-- Turntable -->
+    <section class="deck" aria-label="Turntable">
+      <div class="turntable is-empty" id="turntable">
+        <svg viewBox="0 0 500 400" role="img" aria-labelledby="tt-title">
+          <title id="tt-title">Turntable</title>
+          <defs>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9a6440" />
+              <stop offset=".5" stop-color="#7d4c2e" />
+              <stop offset="1" stop-color="#5f3820" />
+            </linearGradient>
+            <pattern id="grain" width="500" height="18" patternUnits="userSpaceOnUse">
+              <path d="M0 6 Q125 2 250 7 T500 5" stroke="#000" stroke-opacity=".07" fill="none" stroke-width="2" />
+              <path d="M0 14 Q160 17 300 12 T500 15" stroke="#fff" stroke-opacity=".05" fill="none" stroke-width="1.5" />
+            </pattern>
+            <radialGradient id="rim" cx=".5" cy=".5" r=".5">
+              <stop offset=".9" stop-color="#9c968c" />
+              <stop offset=".97" stop-color="#e6e1d8" />
+              <stop offset="1" stop-color="#8a847a" />
+            </radialGradient>
+            <linearGradient id="sheen-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0" />
+              <stop offset=".45" stop-color="#fff" stop-opacity=".13" />
+              <stop offset=".55" stop-color="#fff" stop-opacity="0" />
+              <stop offset=".8" stop-color="#fff" stop-opacity=".06" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="vinyl-clip"><circle cx="210" cy="200" r="150" /></clipPath>
+          </defs>
+
+          <!-- plinth -->
+          <rect x="4" y="4" width="492" height="392" rx="24" fill="url(#wood)" />
+          <rect x="4" y="4" width="492" height="392" rx="24" fill="url(#grain)" />
+          <rect x="16" y="16" width="468" height="368" rx="16" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" />
+
+          <!-- platter (spins) -->
+          <circle id="platter" cx="210" cy="200" r="162" fill="url(#rim)" />
+          <g id="spin">
+            <g id="strobe"></g>
+            <circle cx="210" cy="200" r="153" fill="#262321" />
+            <text id="empty-hint" x="210" y="250" text-anchor="middle">drop a record here</text>
+            <g id="drop">
+              <circle cx="210" cy="200" r="150" fill="#0f0f0f" />
+              <g id="grooves"></g>
+              <circle id="label" cx="210" cy="200" r="52" fill="#f2b134" />
+              <text id="label-name" x="210" y="168" text-anchor="middle">SHAINA SAHU</text>
+              <text id="label-title" x="210" y="204" text-anchor="middle"></text>
+              <text id="label-side" x="210" y="236" text-anchor="middle">SIDE A · 33⅓ RPM</text>
+            </g>
+          </g>
+          <!-- light reflection stays still while the record turns -->
+          <rect id="sheen" x="60" y="50" width="300" height="300" fill="url(#sheen-grad)" clip-path="url(#vinyl-clip)" />
+          <circle cx="210" cy="200" r="4.5" fill="#d9d4ca" stroke="#777" stroke-width="1" />
+
+          <!-- arm rest -->
+          <rect x="433" y="238" width="16" height="30" rx="4" fill="#3a2a20" />
+
+          <!-- tonearm -->
+          <g id="tonearm">
+            <rect x="413" y="18" width="24" height="26" rx="5" fill="#bdb7ad" stroke="#6f6a62" stroke-width="1.5" />
+            <circle cx="425" cy="64" r="24" fill="#d8d2c6" stroke="#8d877d" stroke-width="2" />
+            <circle cx="425" cy="64" r="9" fill="#a39d93" />
+            <path d="M425 64 L425 268 L412 296" stroke="#efeae1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M425 64 L425 268 L412 296" stroke="#8d877d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".5" />
+            <rect x="398" y="288" width="24" height="30" rx="4" fill="#2b2b2b" transform="rotate(25 410 303)" />
+          </g>
+
+          <!-- controls -->
+          <circle id="led" cx="462" cy="352" r="5" />
+          <g id="playbtn" role="button" tabindex="0" aria-label="Play or pause" aria-pressed="false">
+            <circle cx="426" cy="352" r="18" fill="#e9e3d8" stroke="#6f6a62" stroke-width="2" />
+            <path id="playicon" d="M420 343 L434 352 L420 361 Z" fill="#3a2a20" />
+          </g>
+          <text x="40" y="372" class="tt-brand">HI-FI · 33 · 45</text>
+        </svg>
+      </div>
+
+      <div class="now" aria-live="polite">
+        <p class="now-text" id="now-text">The turntable is empty.</p>
+      </div>
+      <div class="spotify" id="spotify-wrap" hidden>
+        <div id="spotify"></div>
+      </div>
+    </section>
+
+    <!-- Sleeve / liner notes -->
+    <section class="sleeve-panel" aria-label="Liner notes">
+      <div class="card" id="card">
+        <div class="face front" id="front"></div>
+        <div class="face back" id="back"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
