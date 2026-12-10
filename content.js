@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 // Everything you'd want to edit lives in this file.
 // Anything in [square brackets] is a placeholder to replace.
+// (All text shows in lowercase on the site, whatever case you type.)
 //
 // Songs: open the song in Spotify → Share → Copy Song Link.
 // The link looks like https://open.spotify.com/track/XXXXXXXX
@@ -10,44 +11,37 @@
 
 window.PORTFOLIO = {
   name: "Shaina Sahu",
-  intro:
-    "Four records, four sides of me. Pull one from the crate and drop it on the turntable to read the liner notes. Press play if you want the soundtrack.",
 
   contact: [
-    { label: "Email", href: "mailto:[you@example.com]" },
+    { label: "Email", href: "mailto:ss7017@columbia.edu" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/[your-handle]" },
-    { label: "GitHub", href: "https://github.com/[your-username]" },
+    { label: "GitHub", href: "https://github.com/shainasahu" },
     { label: "Substack", href: "https://[your-substack].substack.com" },
   ],
 
   albums: [
     {
-      id: "educator",
-      title: "Educator",
-      years: "[years]",
-      blurb: "[One or two lines on why you care about early education.]",
+      id: "edtech",
+      title: "Edtech",
+      blurb:
+        "I'm into how little kids learn, and into building the tools that help them. Two early-childhood projects, both in India.",
       // cover colours: background, text, pattern accent, record label
       colors: { bg: "#d98ca0", fg: "#fff4ef", accent: "#ffe0ea", label: "#f9d3de" },
       pattern: "dots",
-      song: { uri: "spotify:track:6dGnYIeXmHdcikdzNNDMm2", label: "[Your Educator song]" },
+      song: { uri: "spotify:track:6dGnYIeXmHdcikdzNNDMm2", label: "[Your Edtech song]" },
       tracks: [
         {
           title: "Liana",
-          meta: "Founder",
+          meta: "Founder · Jul 2026 – now",
           notes:
-            "A voice-AI spoken-English curriculum for preschoolers. [What you built, who uses it, and one number you're proud of.]",
-          links: [{ label: "[Demo link]", href: "#" }],
-        },
-        {
-          title: "Little Ivy",
-          meta: "[Your role]",
-          notes: "[What Little Ivy is and what you do there.]",
+            "An early-childhood English language learning product. 134 self-contained lessons, used daily by teachers with ~60 children. 3 school pilots so far, after customer discovery with 10+ schools. Now building an AI speech-analysis pipeline (Deepgram, Azure Pronunciation Assessment, spaCy) that tracks each child's progress from classroom audio, plus a test-verified content compiler (Node, 154 tests) that turns bilingual Hindi-English stories into playable lessons in one command.",
           links: [],
         },
         {
-          title: "[Workshop, talk or another project]",
-          meta: "[When]",
-          notes: "[A sentence or two.]",
+          title: "Little Ivy",
+          meta: "Founding team · Dec 2025 – now",
+          notes:
+            "A preschool in Jaipur that I helped launch in 7 months: hiring, admissions, curriculum, operations. Built its parent and teacher portal (Next.js, TypeScript, Supabase, Railway) to replace a paid Wix site: 75% of invited parents activated and 74% of progress updates were read. Cut media storage 83% and bandwidth ~90% to keep the school on free tiers, and automated admin work that saves staff ~4 hours a week.",
           links: [],
         },
       ],
@@ -55,28 +49,28 @@ window.PORTFOLIO = {
     {
       id: "student",
       title: "Student",
-      years: "[years]",
-      blurb: "[Where you study and what you're into.]",
+      blurb: "Computer science at Columbia, in New York.",
       colors: { bg: "#6b4677", fg: "#fbeaff", accent: "#d9b8ea", label: "#d9b8ea" },
       pattern: "plaid",
       song: { uri: "spotify:track:0VjIjW4GlUZAMYd2vXMi3b", label: "[Your Student song]" },
       tracks: [
         {
-          title: "[University] · [Degree]",
-          meta: "[Grad year]",
-          notes: "[Major, minor, anything worth knowing.]",
+          title: "Columbia University",
+          meta: "B.S. Computer Science · May 2027",
+          notes:
+            "GPA 3.7, Dean's List every semester. Favourite classes so far: data structures & algorithms, systems programming, computer architecture, complexity theory, machine learning, NLP, databases and quantum computing.",
           links: [],
         },
         {
-          title: "[Favourite course or class project]",
-          meta: "[Term]",
-          notes: "[What you made or learned.]",
+          title: "Cursor Campus Lead",
+          meta: "2025 – 26",
+          notes: "[What you did as campus lead.]",
           links: [],
         },
         {
-          title: "[Club, award or research]",
-          meta: "[When]",
-          notes: "[A sentence or two.]",
+          title: "ADI mentorship lead",
+          meta: "2025 – now",
+          notes: "Committee member and mentorship lead at ADI. [A line on what you run.]",
           links: [],
         },
       ],
@@ -84,7 +78,6 @@ window.PORTFOLIO = {
     {
       id: "writer",
       title: "Writer",
-      years: "[years]",
       blurb: "[What you write about.]",
       colors: { bg: "#f7eadf", fg: "#5b3a5e", accent: "#5b3a5e", label: "#b57fb8" },
       pattern: "lines",
@@ -113,30 +106,52 @@ window.PORTFOLIO = {
     {
       id: "engineer",
       title: "Software Engineer",
-      menu: "engineer", // shorter label for the menu
-      years: "[years]",
-      blurb: "[The kind of engineering you like doing.]",
+      blurb: "Full-stack, AI/ML and voice: I like building things people actually use.",
       colors: { bg: "#3a2440", fg: "#fbe6ee", accent: "#f2a7c3", label: "#f2a7c3" },
       pattern: "grid",
       song: { uri: "spotify:track:4cOdK2wGLETKBW3PvgPWqT", label: "[Your Engineer song]" },
       tracks: [
         {
-          title: "[Company] · [Role]",
-          meta: "[Season year]",
-          notes: "[What you built, the stack, the impact.]",
+          title: "Columbia CS · AI Course Assistant",
+          meta: "Sep 2024 – May 2025",
+          notes:
+            "Software developer under Professor Vishal Misra. Led backend development of an AI course assistant, working with faculty across 4 departments through a beta with 70+ users. Designed the APIs and AWS infrastructure behind automated study guides and instructor analytics dashboards.",
           links: [],
         },
         {
-          title: "[Company] · [Role]",
-          meta: "[Season year]",
-          notes: "[What you built, the stack, the impact.]",
+          title: "Network Tree",
+          meta: "SWE intern · Jan – May 2025",
+          notes:
+            "A CRM startup in New York. Turned wireframes into 5+ production frontend modules and built 2 core user workflows (Next.js, MongoDB, Tailwind).",
           links: [],
         },
         {
-          title: "[Side project]",
-          meta: "[Year]",
-          notes: "[What it does.]",
-          links: [{ label: "GitHub", href: "#" }],
+          title: "HyreFox",
+          meta: "SWE intern · Jun – Aug 2024",
+          notes:
+            "A recruitment marketplace in Jaipur. Built an AI interview-simulation prototype to test a new product idea (React, Node.js, Python, speech and language APIs), cutting iteration time ~30%.",
+          links: [],
+        },
+        {
+          title: "Voice AI hackathon",
+          meta: "Runner-up · Take2",
+          notes:
+            "A real-time phone agent that screens job candidates' spoken English, assigns CEFR levels and writes evidence-backed reports for employers. LiveKit with Deepgram, Gemini and Cartesia, with accent-blind scoring that shifts under 5% with speech-to-text errors.",
+          links: [],
+        },
+        {
+          title: "ThatDress",
+          meta: "Project · computer vision",
+          notes:
+            "Visual search that turns outfit photos from social media into shoppable product recommendations. Trained on 490K+ fashion images, with YOLO fine-tuned to pick out each piece of clothing (up to 91% mAP50).",
+          links: [],
+        },
+        {
+          title: "Toolbox",
+          meta: "",
+          notes:
+            "Python, TypeScript, JavaScript, Java, C, SQL · React, Next.js, Node.js, FastAPI · PyTorch, Hugging Face, OpenCV, YOLO · RAG, embeddings, LoRA, LLM evaluation · Postgres, Supabase, MongoDB, AWS, GCP, Docker.",
+          links: [],
         },
       ],
     },
