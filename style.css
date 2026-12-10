@@ -221,7 +221,8 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 .track-num { color: var(--rose); font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .track-title { font-family: var(--hand); font-size: 1.1rem; line-height: 1.25; }
 .track-meta { color: #8a6b72; font-size: .88rem; white-space: nowrap; }
-.track:hover .track-title,
+.track.static { cursor: default; }
+.track:not(.static):hover .track-title,
 .track[aria-expanded="true"] .track-title {
   text-decoration: underline;
   text-decoration-color: var(--pink);

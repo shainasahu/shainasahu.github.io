@@ -35,6 +35,16 @@ $("#contact").append(
 function renderPanel(album) {
   const list = h("ol", { class: "tracks" });
   album.tracks.forEach((t, i) => {
+    const cells = [
+      h("span", { class: "track-num" }, String(i + 1).padStart(2, "0")),
+      h("span", { class: "track-title" }, t.title),
+      h("span", { class: "track-meta" }, t.meta || ""),
+    ];
+    // a track with nothing more to say is just a line, not a button
+    if (!t.notes && !(t.links && t.links.length)) {
+      list.append(h("li", {}, h("div", { class: "track static" }, ...cells)));
+      return;
+    }
     const id = `notes-${album.id}-${i}`;
     const notes = h(
       "div",
@@ -57,9 +67,7 @@ function renderPanel(album) {
           notes.hidden = open;
         },
       },
-      h("span", { class: "track-num" }, String(i + 1).padStart(2, "0")),
-      h("span", { class: "track-title" }, t.title),
-      h("span", { class: "track-meta" }, t.meta || "")
+      ...cells
     );
     list.append(h("li", {}, btn, notes));
   });

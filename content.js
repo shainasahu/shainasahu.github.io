@@ -63,13 +63,13 @@ window.PORTFOLIO = {
         {
           title: "Cursor Campus Lead",
           meta: "2025 – 26",
-          notes: "[What you did as campus lead.]",
+          notes: "",
           links: [],
         },
         {
           title: "ADI mentorship lead",
           meta: "2025 – now",
-          notes: "Committee member and mentorship lead at ADI. [A line on what you run.]",
+          notes: "",
           links: [],
         },
       ],
