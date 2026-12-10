@@ -203,7 +203,7 @@ async function init3D() {
 
   // canvas text needs the fonts first
   await Promise.race([
-    Promise.all([document.fonts.load('800 64px "Fraunces"'), document.fonts.load('700 32px "DM Sans"')]),
+    Promise.all([document.fonts.load('700 64px "Caveat"'), document.fonts.load('700 32px "DM Sans"')]),
     new Promise((r) => setTimeout(r, 2500)),
   ]);
 
@@ -365,81 +365,229 @@ async function init3D() {
   add(mesh(new THREE.BoxGeometry(16, 0.95, 0.04), panelWood), 0, 0.475, WIN.z + 0.02);
   add(mesh(new THREE.BoxGeometry(16, 0.045, 0.08), panelWood), 0, 0.97, WIN.z + 0.04);
 
-  // rug
-  const rugTex = tex(512, 512, (g, w) => {
-    const c = w / 2;
-    const rings = ["#5b3a5e", "#e89ab3", "#3b2634", "#d9b8ea", "#6b4677", "#f6bccd", "#4a2a3e"];
-    for (let i = 0; i < rings.length; i++) {
-      g.fillStyle = rings[i];
-      g.beginPath();
-      g.arc(c, c, c * (1 - i * 0.13), 0, Math.PI * 2);
-      g.fill();
-    }
+  // rug: muted plum, a faint border and lattice, nothing loud
+  const rugTex = tex(768, 512, (g, w, hh) => {
     const r = rng(4);
-    for (let i = 0; i < 4000; i++) {
-      g.fillStyle = `rgba(0,0,0,${r() * 0.08})`;
-      g.fillRect(r() * w, r() * w, 2, 2);
+    g.fillStyle = "#33202b";
+    g.fillRect(0, 0, w, hh);
+    g.save();
+    g.beginPath();
+    g.rect(52, 52, w - 104, hh - 104);
+    g.clip();
+    g.strokeStyle = "rgba(246,188,205,.05)";
+    g.lineWidth = 3;
+    for (let d = -hh; d < w + hh; d += 46) {
+      g.beginPath();
+      g.moveTo(d, 0);
+      g.lineTo(d + hh, hh);
+      g.moveTo(d, hh);
+      g.lineTo(d + hh, 0);
+      g.stroke();
+    }
+    g.restore();
+    g.strokeStyle = "rgba(232,154,179,.16)";
+    g.lineWidth = 8;
+    g.strokeRect(30, 30, w - 60, hh - 60);
+    g.strokeStyle = "rgba(217,184,234,.08)";
+    g.lineWidth = 2;
+    g.strokeRect(48, 48, w - 96, hh - 96);
+    for (let i = 0; i < 9000; i++) {
+      g.fillStyle = r() < 0.7 ? `rgba(0,0,0,${r() * 0.1})` : `rgba(255,220,230,${r() * 0.03})`;
+      g.fillRect(r() * w, r() * hh, 2, 2);
+    }
+    g.strokeStyle = "rgba(240,220,200,.22)";
+    g.lineWidth = 2;
+    for (let y = 34; y < hh - 34; y += 7) {
+      g.beginPath();
+      g.moveTo(0, y);
+      g.lineTo(18, y + 1);
+      g.moveTo(w - 18, y);
+      g.lineTo(w, y + 1);
+      g.stroke();
     }
   });
-  const rug = mesh(new THREE.CircleGeometry(1.25, 64), std({ map: rugTex, roughness: 1, transparent: true }), { cast: false });
+  const rug = mesh(new THREE.PlaneGeometry(2.5, 1.66), std({ map: rugTex, roughness: 1 }), { cast: false });
   rug.rotation.x = -Math.PI / 2;
-  add(rug, 0, 0.004, -0.55);
+  add(rug, 0, 0.004, -0.75);
 
   /* ── window ──────────────────────────────────────────────── */
-  const skyTex = tex(900, 720, (g, w, hh) => {
+  // night sky over a new york skyline
+  const skyTex = tex(1024, 820, (g, w, hh) => {
     const r = rng(21);
     const grd = g.createLinearGradient(0, 0, 0, hh);
-    grd.addColorStop(0, "#090c26");
-    grd.addColorStop(0.5, "#231f4e");
-    grd.addColorStop(0.8, "#5c3462");
-    grd.addColorStop(1, "#9b5468");
+    grd.addColorStop(0, "#070a22");
+    grd.addColorStop(0.45, "#1b1a46");
+    grd.addColorStop(0.72, "#43295a");
+    grd.addColorStop(0.9, "#7a3d63");
+    grd.addColorStop(1, "#a6566a");
     g.fillStyle = grd;
     g.fillRect(0, 0, w, hh);
-    for (let i = 0; i < 220; i++) {
-      g.fillStyle = `rgba(255,245,235,${0.3 + r() * 0.7})`;
+    for (let i = 0; i < 170; i++) {
+      g.fillStyle = `rgba(255,245,235,${0.25 + r() * 0.7})`;
       g.beginPath();
-      g.arc(r() * w, r() * hh * 0.7, r() * 1.6 + 0.3, 0, Math.PI * 2);
+      g.arc(r() * w, r() * hh * 0.5, r() * 1.5 + 0.3, 0, Math.PI * 2);
       g.fill();
     }
-    const mx = w * 0.72;
-    const my = hh * 0.24;
-    const mg = g.createRadialGradient(mx, my, 20, mx, my, 160);
-    mg.addColorStop(0, "rgba(255,236,214,.5)");
+    // moon, up and to the left so the spires have the sky to themselves
+    const mx = w * 0.2;
+    const my = hh * 0.17;
+    const mg = g.createRadialGradient(mx, my, 18, mx, my, 150);
+    mg.addColorStop(0, "rgba(255,236,214,.45)");
     mg.addColorStop(1, "rgba(255,236,214,0)");
     g.fillStyle = mg;
     g.fillRect(0, 0, w, hh);
     g.fillStyle = "#fff1dc";
     g.beginPath();
-    g.arc(mx, my, 40, 0, Math.PI * 2);
+    g.arc(mx, my, 34, 0, Math.PI * 2);
     g.fill();
-    // hills + rooftops with warm windows
-    g.fillStyle = "#1d1430";
-    g.beginPath();
-    g.moveTo(0, hh);
-    for (let x = 0; x <= w; x += 30) g.lineTo(x, hh * 0.78 + Math.sin(x / 90) * 18 + Math.sin(x / 37) * 6);
-    g.lineTo(w, hh);
-    g.fill();
-    let x = -10;
+    // city glow
+    const haze = g.createLinearGradient(0, hh * 0.5, 0, hh);
+    haze.addColorStop(0, "rgba(255,150,170,0)");
+    haze.addColorStop(1, "rgba(255,150,170,.2)");
+    g.fillStyle = haze;
+    g.fillRect(0, 0, w, hh);
+
+    const Y = (f) => hh - f * hh; // height as a fraction of the window
+    const lit = () => (r() < 0.75 ? "#ffd08a" : r() < 0.5 ? "#f6bccd" : "#fff4e6");
+    function windows(x, top, bw, density, size = 5) {
+      for (let wy = top + 8; wy < hh - 6; wy += size * 2.4)
+        for (let wx = x + 5; wx < x + bw - 5; wx += size * 2)
+          if (r() < density) {
+            g.fillStyle = lit();
+            g.fillRect(wx, wy, size, size * 1.3);
+          }
+    }
+
+    // far layer: hazy blue-purple blocks
+    let x = -20;
     while (x < w) {
-      const bw = 50 + r() * 90;
-      const bh = 50 + r() * 110;
-      const top = hh - bh;
-      g.fillStyle = "#100b18";
-      g.fillRect(x, top, bw, bh);
-      if (r() < 0.5) {
+      const bw = 26 + r() * 50;
+      const bh = 0.12 + r() * 0.13;
+      g.fillStyle = "#2c2552";
+      g.fillRect(x, Y(bh), bw, hh);
+      for (let wy = Y(bh) + 6; wy < hh; wy += 9)
+        for (let wx = x + 4; wx < x + bw - 4; wx += 7)
+          if (r() < 0.12) {
+            g.fillStyle = "rgba(255,208,138,.35)";
+            g.fillRect(wx, wy, 2, 3);
+          }
+      x += bw - 3;
+    }
+
+    const MID = "#120c20";
+    // mid layer: ordinary towers, some with water towers on the roof
+    x = -10;
+    while (x < w) {
+      const bw = 40 + r() * 70;
+      const bh = 0.13 + r() * 0.16;
+      const top = Y(bh);
+      g.fillStyle = MID;
+      g.fillRect(x, top, bw, hh);
+      if (r() < 0.45) {
+        const tx = x + 8 + r() * (bw - 30);
+        g.fillRect(tx + 2, top - 6, 2, 6);
+        g.fillRect(tx + 12, top - 6, 2, 6);
+        g.fillRect(tx, top - 20, 16, 14);
         g.beginPath();
-        g.moveTo(x - 6, top);
-        g.lineTo(x + bw / 2, top - 30 - r() * 20);
-        g.lineTo(x + bw + 6, top);
+        g.moveTo(tx - 1, top - 20);
+        g.lineTo(tx + 8, top - 27);
+        g.lineTo(tx + 17, top - 20);
         g.fill();
       }
-      for (let wy = top + 14; wy < hh - 14; wy += 22)
-        for (let wx = x + 10; wx < x + bw - 12; wx += 20)
-          if (r() < 0.22) {
-            g.fillStyle = r() < 0.7 ? "#ffcf8a" : "#f6bccd";
-            g.fillRect(wx, wy, 8, 11);
-          }
-      x += bw + 4 + r() * 20;
+      windows(x, top, bw, 0.2);
+      x += bw + 2 + r() * 10;
+    }
+
+    // empire state building
+    const ex = w * 0.4;
+    const tiers = [[104, 0.31], [80, 0.37], [60, 0.42], [44, 0.46], [30, 0.49], [18, 0.52]];
+    tiers.forEach(([tw, f]) => {
+      g.fillStyle = MID;
+      g.fillRect(ex - tw / 2, Y(f), tw, hh);
+    });
+    windows(ex - 50, Y(0.31), 100, 0.28, 4);
+    // its lit crown, in pink + lilac
+    const crown = g.createLinearGradient(0, Y(0.53), 0, Y(0.45));
+    crown.addColorStop(0, "#f6bccd");
+    crown.addColorStop(1, "#b57fb8");
+    g.fillStyle = crown;
+    g.globalAlpha = 0.85;
+    g.fillRect(ex - 14, Y(0.52), 28, Y(0.49) - Y(0.52));
+    g.fillRect(ex - 21, Y(0.49), 42, 7);
+    g.globalAlpha = 1;
+    g.fillStyle = MID;
+    g.fillRect(ex - 4, Y(0.585), 8, Y(0.52) - Y(0.585));
+    g.fillRect(ex - 1, Y(0.64), 2, Y(0.585) - Y(0.64));
+    const eg = g.createRadialGradient(ex, Y(0.52), 4, ex, Y(0.52), 70);
+    eg.addColorStop(0, "rgba(246,188,205,.35)");
+    eg.addColorStop(1, "rgba(246,188,205,0)");
+    g.fillStyle = eg;
+    g.fillRect(ex - 80, Y(0.62), 160, 140);
+
+    // chrysler building: stacked arches + needle
+    const cxb = w * 0.63;
+    g.fillStyle = MID;
+    g.fillRect(cxb - 26, Y(0.4), 52, hh);
+    windows(cxb - 24, Y(0.4), 48, 0.3, 4);
+    for (let i = 0; i < 6; i++) {
+      const rr = 24 - i * 3.8;
+      const cy = Y(0.4) - i * 13;
+      g.fillStyle = MID;
+      g.beginPath();
+      g.arc(cxb, cy, rr, Math.PI, 0);
+      g.fill();
+      g.strokeStyle = "rgba(240,234,250,.75)";
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.arc(cxb, cy - 2, rr - 3, Math.PI * 1.08, Math.PI * 1.92);
+      g.stroke();
+      // the little triangle windows
+      g.fillStyle = "rgba(255,244,230,.85)";
+      for (let k = -2; k <= 2; k++) {
+        const a = Math.PI * 1.5 + k * 0.32;
+        const px = cxb + Math.cos(a) * (rr - 7);
+        const py = cy - 2 + Math.sin(a) * (rr - 7);
+        g.beginPath();
+        g.moveTo(px - 2, py + 2);
+        g.lineTo(px + 2, py + 2);
+        g.lineTo(px, py - 3);
+        g.fill();
+      }
+    }
+    g.fillStyle = MID;
+    g.beginPath();
+    g.moveTo(cxb - 3, Y(0.4) - 70);
+    g.lineTo(cxb, Y(0.6));
+    g.lineTo(cxb + 3, Y(0.4) - 70);
+    g.fill();
+
+    // one world trade centre, tapering to an antenna
+    const wx = w * 0.86;
+    g.fillStyle = "#150f26";
+    g.beginPath();
+    g.moveTo(wx - 32, hh);
+    g.lineTo(wx - 32, Y(0.2));
+    g.lineTo(wx - 17, Y(0.53));
+    g.lineTo(wx + 17, Y(0.53));
+    g.lineTo(wx + 32, Y(0.2));
+    g.lineTo(wx + 32, hh);
+    g.fill();
+    g.fillStyle = "rgba(160,170,255,.12)";
+    g.beginPath();
+    g.moveTo(wx, Y(0.2));
+    g.lineTo(wx - 17, Y(0.53));
+    g.lineTo(wx, Y(0.53));
+    g.fill();
+    g.fillStyle = MID;
+    g.fillRect(wx - 1.5, Y(0.62), 3, Y(0.53) - Y(0.62));
+    windows(wx - 28, Y(0.22), 56, 0.12, 3);
+
+    // red aviation lights
+    g.fillStyle = "#ff5a6a";
+    for (const [lx, f] of [[ex, 0.64], [cxb, 0.6], [wx, 0.62]]) {
+      g.beginPath();
+      g.arc(lx, Y(f), 2.2, 0, Math.PI * 2);
+      g.fill();
     }
   });
   add(new THREE.Mesh(new THREE.PlaneGeometry(WIN.w, WIN.h), new THREE.MeshBasicMaterial({ map: skyTex, fog: false })), WIN.x, WIN.y, WIN.z + 0.01);
@@ -573,7 +721,7 @@ async function init3D() {
   pen.rotation.set(Math.PI / 2, 0, 0.9);
 
   /* ── turntable ───────────────────────────────────────────── */
-  const TT = add(new THREE.Group(), 0.17, DESK.top, -1.36);
+  const TT = add(new THREE.Group(), 0.22, DESK.top, -1.36);
   const oak = std({ map: woodTex("#c58b5b", "#8a5331", "#e0ad7d", { seed: 7 }), roughness: 0.5 });
   const plinth = add(mesh(new RoundedBoxGeometry(0.5, 0.075, 0.39, 4, 0.012), oak), 0, 0.0375, 0, TT);
   const roseGold = std({ color: "#d8ab9e", metalness: 0.75, roughness: 0.3 });
@@ -652,12 +800,12 @@ async function init3D() {
     g.fillStyle = c.fg;
     g.textBaseline = "top";
     const pad = album.pattern === "lines" ? s * 0.19 : s * 0.08;
-    g.font = `800 ${Math.round(s * 0.15)}px Fraunces, Georgia, serif`;
+    g.font = `700 ${Math.round(s * 0.2)}px Caveat, "Bradley Hand", cursive`;
     const words = album.title.toLowerCase().split(" ");
-    words.forEach((w, i) => g.fillText(w, pad, s * 0.08 + i * s * 0.15));
-    g.font = `700 ${Math.round(s * 0.05)}px "DM Sans", sans-serif`;
+    words.forEach((w, i) => g.fillText(w, pad, s * 0.05 + i * s * 0.17));
+    g.font = `600 ${Math.round(s * 0.075)}px Caveat, "Bradley Hand", cursive`;
     g.globalAlpha = 0.85;
-    g.fillText(data.name.toLowerCase(), pad, s * 0.86);
+    g.fillText(data.name.toLowerCase(), pad, s * 0.84);
     g.globalAlpha = 1;
   }
 
@@ -688,10 +836,10 @@ async function init3D() {
     g.fillStyle = lum > 150 ? "#3a2230" : "#fbefe4";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.font = `800 ${Math.round(s * 0.05)}px Fraunces, Georgia, serif`;
+    g.font = `700 ${Math.round(s * 0.072)}px Caveat, "Bradley Hand", cursive`;
     const words = album.title.toLowerCase().split(" ");
-    words.forEach((w, i) => g.fillText(w, c, c - s * 0.06 + i * s * 0.055 - (words.length > 1 ? s * 0.01 : -s * 0.012)));
-    g.font = `700 ${Math.round(s * 0.018)}px "DM Sans", sans-serif`;
+    words.forEach((w, i) => g.fillText(w, c, c - s * 0.02 + i * s * 0.068 - (words.length > 1 ? s * 0.045 : 0)));
+    g.font = `600 ${Math.round(s * 0.032)}px Caveat, "Bradley Hand", cursive`;
     g.fillText("side a · 33⅓", c, c + s * 0.1);
     g.fillStyle = "#e8e1da";
     g.beginPath();
@@ -699,12 +847,14 @@ async function init3D() {
     g.fill();
   }
 
+  // two columns to the left of the turntable; each record peeks out of its sleeve towards it
   const SLOTS = [
-    { x: -0.6, z: -1.59, r: 0.1 },
-    { x: -0.27, z: -1.6, r: -0.07 },
-    { x: -0.62, z: -1.13, r: -0.08 },
-    { x: -0.28, z: -1.12, r: 0.05 },
+    { x: -0.74, z: -1.59, r: 0.06 },
+    { x: -0.36, z: -1.6, r: -0.05 },
+    { x: -0.75, z: -1.13, r: -0.05 },
+    { x: -0.37, z: -1.12, r: 0.04 },
   ];
+  const PEEK = 0.085; // how far the record sticks out of its sleeve
   const records = {};
   const sleeves = [];
   data.albums.forEach((album, i) => {
@@ -717,14 +867,13 @@ async function init3D() {
     const baseY = DESK.top + 0.004 + i * 0.0016;
     add(sleeve, slot.x, baseY, slot.z);
     sleeve.rotation.y = slot.r;
-    sleeve.userData = { id: album.id, baseY, lift: 0 };
+    sleeve.userData = { id: album.id, baseY, lift: 0, tilt: 0, slide: 0 };
     sleeves.push(sleeve);
 
     const vinylTex = tex(512, 512, (g, s) => drawVinyl(g, s, album));
     const black = std({ color: "#141012", roughness: 0.4 });
     const disc = mesh(new THREE.CylinderGeometry(0.146, 0.146, 0.003, 72), [black, std({ map: vinylTex, roughness: 0.35, metalness: 0.1 }), black]);
-    disc.visible = false;
-    scene.add(disc);
+    add(disc, PEEK, 0, 0, sleeve); // tucked inside, half pulled out
     records[album.id] = { album, sleeve, disc, coverTex };
   });
 
@@ -737,20 +886,20 @@ async function init3D() {
   let pending = null;
 
   function sleeveSpot(rec) {
-    return new THREE.Vector3(rec.sleeve.position.x, rec.sleeve.userData.baseY + 0.012, rec.sleeve.position.z);
+    const s = rec.sleeve;
+    // where the disc rests when the sleeve lies flat
+    const v = new THREE.Vector3(PEEK, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), s.rotation.y);
+    return new THREE.Vector3(s.position.x + v.x, s.userData.baseY, s.position.z + v.z);
   }
   function platterSpot() {
-    const v = new THREE.Vector3(0, 0.0045, 0);
-    return spinG.localToWorld(v);
+    return spinG.localToWorld(new THREE.Vector3(0, 0.0045, 0));
   }
 
   function flyToPlatter(rec) {
     scene.attach(rec.disc);
-    rec.disc.visible = true;
-    const from = sleeveSpot(rec);
+    const from = rec.disc.position.clone();
     const to = platterSpot();
-    rec.disc.position.copy(from);
-    rec.disc.rotation.set(0, 0, 0);
+    const rotY = rec.disc.rotation.y;
     rec.flying = true;
     tween(
       0.95,
@@ -758,8 +907,7 @@ async function init3D() {
         const e = ease(k);
         rec.disc.position.lerpVectors(from, to, e);
         rec.disc.position.y += Math.sin(Math.PI * e) * 0.16;
-        rec.disc.rotation.y = e * Math.PI * 1.5;
-        rec.disc.rotation.z = Math.sin(Math.PI * e) * 0.25;
+        rec.disc.rotation.set(0, rotY + e * Math.PI * 1.5, Math.sin(Math.PI * e) * 0.25);
       },
       () => {
         spinG.attach(rec.disc);
@@ -776,6 +924,8 @@ async function init3D() {
     scene.attach(rec.disc);
     const from = rec.disc.position.clone();
     const to = sleeveSpot(rec);
+    const rotFrom = rec.disc.rotation.y;
+    const rotTo = rec.sleeve.rotation.y;
     rec.flying = true;
     tween(
       0.55,
@@ -783,9 +933,12 @@ async function init3D() {
         const e = ease(k);
         rec.disc.position.lerpVectors(from, to, e);
         rec.disc.position.y += Math.sin(Math.PI * e) * 0.1;
+        rec.disc.rotation.set(0, THREE.MathUtils.lerp(rotFrom, rotTo, e), 0);
       },
       () => {
-        rec.disc.visible = false;
+        rec.sleeve.attach(rec.disc);
+        rec.disc.position.set(PEEK, 0, 0);
+        rec.disc.rotation.set(0, 0, 0);
         rec.flying = false;
         then && then();
       }
@@ -806,11 +959,97 @@ async function init3D() {
     } else flyToPlatter(rec);
   }
 
+  /* ── playing: led, floating notes, and a one-time "play me" ─ */
   let playing = false;
+  let hasPlayed = false;
+  try {
+    hasPlayed = localStorage.getItem("played") === "1";
+  } catch {}
   function setPlayingVisual(p) {
     playing = p;
     ledMat.color.set(p ? "#ff8fbf" : "#5a2a3a");
+    if (p && !hasPlayed) {
+      hasPlayed = true;
+      try {
+        localStorage.setItem("played", "1");
+      } catch {}
+    }
   }
+
+  function noteTex(kind) {
+    return tex(128, 128, (g) => {
+      g.fillStyle = "#fff";
+      g.strokeStyle = "#fff";
+      g.lineCap = "round";
+      const head = (x, y) => {
+        g.save();
+        g.translate(x, y);
+        g.rotate(-0.4);
+        g.beginPath();
+        g.ellipse(0, 0, 15, 11, 0, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      };
+      g.lineWidth = 6;
+      if (kind === 0) {
+        head(48, 96);
+        g.beginPath();
+        g.moveTo(61, 92);
+        g.lineTo(61, 22);
+        g.quadraticCurveTo(70, 44, 92, 50);
+        g.stroke();
+      } else {
+        head(34, 98);
+        head(90, 86);
+        g.beginPath();
+        g.moveTo(47, 94);
+        g.lineTo(47, 30);
+        g.moveTo(103, 82);
+        g.lineTo(103, 18);
+        g.stroke();
+        g.lineWidth = 12;
+        g.beginPath();
+        g.moveTo(47, 32);
+        g.lineTo(103, 20);
+        g.stroke();
+      }
+    });
+  }
+  const noteTexes = [noteTex(0), noteTex(1)];
+  const noteColors = ["#f6bccd", "#e2c2f2", "#ffd9b0", "#fbefe4"];
+  const notes = [];
+  let noteTimer = 0;
+  function spawnNote() {
+    const m = new THREE.SpriteMaterial({
+      map: noteTexes[notes.length % 2],
+      color: noteColors[Math.floor(Math.random() * noteColors.length)],
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      fog: false,
+    });
+    const sp = new THREE.Sprite(m);
+    const a = Math.random() * Math.PI * 2;
+    const start = spinG.localToWorld(new THREE.Vector3(Math.cos(a) * 0.08, 0.02, Math.sin(a) * 0.08));
+    sp.position.copy(start);
+    sp.scale.setScalar(0.001);
+    scene.add(sp);
+    notes.push({ sp, start, a, age: 0, life: 2.8, size: 0.065 + Math.random() * 0.025, sway: Math.random() * 6 });
+  }
+
+  // pulsing ring round the platter, only until the first play
+  const hintRing = add(
+    new THREE.Mesh(new THREE.RingGeometry(0.172, 0.19, 72), new THREE.MeshBasicMaterial({ color: "#f6bccd", transparent: true, opacity: 0, depthWrite: false })),
+    -0.06,
+    0.097,
+    0,
+    TT
+  );
+  hintRing.rotation.x = -Math.PI / 2;
+  const hintEl = $("#play-hint");
+  const hintAnchor = new THREE.Vector3();
+  const screenDown = new THREE.Vector3();
+  let hintOn = 0;
 
   /* ── camera: front of the room → above the desk ─────────── */
   const pose = { front: {}, top: {} };
@@ -827,7 +1066,7 @@ async function init3D() {
       : { pos: new THREE.Vector3(-0.15, 1.45, 1.2), look: new THREE.Vector3(0.05, 1.3, -1.6), up: new THREE.Vector3(0, 1, 0) };
 
     // the bit of desk with the records + turntable
-    const cx = -0.19;
+    const cx = -0.21;
     const cz = -1.36;
     const spanX = 1.45;
     const spanZ = 1.0;
@@ -842,9 +1081,9 @@ async function init3D() {
       up = new THREE.Vector3(1, 0, 0);
     } else {
       // leave room on the right for the liner notes
-      d = Math.max(spanX / (0.6 * 2 * half * aspect), spanZ / (0.86 * 2 * half));
+      d = Math.max(spanX / (0.52 * 2 * half * aspect), spanZ / (0.86 * 2 * half));
       const wWorld = 2 * d * half * aspect;
-      target = new THREE.Vector3(cx + 0.18 * wWorld, DESK.top, cz);
+      target = new THREE.Vector3(cx + 0.21 * wWorld, DESK.top, cz);
       up = new THREE.Vector3(0, 0, -1);
     }
     pose.top = { pos: new THREE.Vector3(target.x, DESK.top + d, target.z + 0.001), look: target, up };
@@ -900,9 +1139,11 @@ async function init3D() {
     ray.setFromCamera(ndc, camera);
     const hits = ray.intersectObjects([...sleeves, ...hitTT], true);
     if (!hits.length) return null;
-    const o = hits[0].object;
-    if (sleeves.includes(o)) return { sleeve: o };
-    return { turntable: true };
+    for (let o = hits[0].object; o; o = o.parent) {
+      if (sleeves.includes(o)) return { sleeve: o };
+      if (hitTT.includes(o)) return { turntable: true };
+    }
+    return null;
   }
   canvas.addEventListener("pointermove", (ev) => {
     if (ev.pointerType === "touch") return;
@@ -949,12 +1190,22 @@ async function init3D() {
       }
     }
 
-    // sleeves: lift on hover; a soft wave inviting a click once we're above the desk
-    const inviting = k > 0.95 && !state.current;
+    // sleeves: the edge nearest the turntable lifts, and the record slides out a little,
+    // in a slow wave once we're above the desk, and more on hover
+    const above = k > 0.95;
     sleeves.forEach((s, i) => {
-      const goal = (s === hovered ? 0.018 : 0) + (inviting && !reduceMotion ? Math.max(0, Math.sin(time * 2.2 - i * 0.9)) * 0.007 : 0);
-      s.userData.lift += (goal - s.userData.lift) * (1 - Math.exp(-dt * 10));
-      s.position.y = s.userData.baseY + s.userData.lift;
+      const u = s.userData;
+      const rec = records[u.id];
+      const full = rec.disc.parent === s;
+      const wave = above && full && !reduceMotion ? Math.max(0, Math.sin(time * 1.8 - i * 1.1)) * (state.current ? 0.025 : 0.055) : 0;
+      const hov = s === hovered;
+      const blend = 1 - Math.exp(-dt * 9);
+      u.tilt += ((hov ? 0.1 : wave) - u.tilt) * blend;
+      u.lift += ((hov ? 0.01 : 0) - u.lift) * blend;
+      u.slide += ((hov && full ? 0.035 : 0) - u.slide) * blend;
+      s.rotation.z = u.tilt;
+      s.position.y = u.baseY + u.lift + Math.sin(u.tilt) * 0.155;
+      if (full) rec.disc.position.x = PEEK + u.slide;
     });
 
     // spin + tonearm
@@ -964,6 +1215,50 @@ async function init3D() {
     const wantArm = playing && onPlatter ? ARM_PLAY : ARM_REST;
     armAngle += (wantArm - armAngle) * (1 - Math.exp(-dt * 2.2));
     arm.rotation.y = armAngle;
+
+    // little music notes drifting up out of the record while it plays
+    if (playing && onPlatter && spinSpeed > 1 && !reduceMotion) {
+      noteTimer += dt;
+      if (noteTimer > 0.5) {
+        noteTimer = 0;
+        spawnNote();
+      }
+    }
+    for (let i = notes.length - 1; i >= 0; i--) {
+      const n = notes[i];
+      n.age += dt;
+      const t = n.age / n.life;
+      if (t >= 1) {
+        scene.remove(n.sp);
+        n.sp.material.dispose();
+        notes.splice(i, 1);
+        continue;
+      }
+      n.sp.position.set(
+        n.start.x + Math.cos(n.a) * t * 0.14 + Math.sin(n.age * 2.2 + n.sway) * 0.02,
+        n.start.y + t * 0.32,
+        n.start.z + Math.sin(n.a) * t * 0.14
+      );
+      n.sp.material.opacity = 0.9 * smooth(0, 0.15, t) * (1 - smooth(0.6, 1, t));
+      n.sp.material.rotation = Math.sin(n.age * 1.7 + n.sway) * 0.35;
+      n.sp.scale.setScalar(n.size * (0.6 + 0.6 * t));
+    }
+
+    // "play me": until the very first play, and only once we're above the desk
+    const wantHint = onPlatter && !playing && !hasPlayed && k > 0.85 ? 1 : 0;
+    hintOn += (wantHint - hintOn) * (1 - Math.exp(-dt * 5));
+    hintRing.material.opacity = hintOn * (0.3 + 0.3 * Math.sin(time * 3.2));
+    hintRing.scale.setScalar(1 + 0.025 * Math.sin(time * 3.2));
+    hintEl.classList.toggle("show", wantHint === 1);
+    if (hintOn > 0.01) {
+      // just below the record on screen, whichever way the view is turned
+      hintAnchor.set(-0.06, 0.1, 0);
+      TT.localToWorld(hintAnchor);
+      hintAnchor.addScaledVector(screenDown.set(0, -1, 0).applyQuaternion(camera.quaternion), 0.215).project(camera);
+      const hx = (hintAnchor.x * 0.5 + 0.5) * innerWidth;
+      const hy = (-hintAnchor.y * 0.5 + 0.5) * innerHeight;
+      hintEl.style.transform = `translate(${hx}px, ${hy}px) translate(-50%, -50%)`;
+    }
 
     // twinkle + lamp flicker
     bulbs.forEach((b) => (b.gl.material.opacity = 0.45 + 0.3 * (0.5 + 0.5 * Math.sin(time * 1.6 + b.phase))));
