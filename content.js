@@ -16,7 +16,7 @@ window.PORTFOLIO = {
     { label: "Email", href: "mailto:ss7017@columbia.edu" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/[your-handle]" },
     { label: "GitHub", href: "https://github.com/shainasahu" },
-    { label: "Substack", href: "https://[your-substack].substack.com" },
+    { label: "Substack", href: "https://shainasahu.substack.com" },
   ],
 
   albums: [
@@ -78,28 +78,26 @@ window.PORTFOLIO = {
     {
       id: "writer",
       title: "Writer",
-      blurb: "[What you write about.]",
+      blurb: "A YA fantasy novel, written when I was sixteen, and a newsletter now.",
       colors: { bg: "#f7eadf", fg: "#5b3a5e", accent: "#5b3a5e", label: "#b57fb8" },
       pattern: "lines",
       song: { uri: "spotify:track:003vvx7Niy0yvhvHt4a68B", label: "[Your Writer song]" },
       tracks: [
         {
-          title: "[Substack name]",
+          title: "Pearls of Wisdom",
+          meta: "Novel · 2022",
+          notes:
+            "A young adult fantasy, published by Notion Press. Adelaide Mysfiere finds a mysterious pearl in the ruins of a castle in her hometown, and it leads her to a magical city where she becomes trapped.",
+          links: [
+            { label: "Notion Press", href: "https://notionpress.com/in/read/pearls-of-wisdom-1370163/" },
+            { label: "Amazon", href: "https://www.amazon.in/dp/B0B728F7Y2" },
+          ],
+        },
+        {
+          title: "subpar substack",
           meta: "Newsletter",
-          notes: "[What it's about, how often you post.]",
-          links: [{ label: "Read on Substack", href: "https://[your-substack].substack.com" }],
-        },
-        {
-          title: "[Favourite post title]",
-          meta: "[Date]",
-          notes: "[One line on it.]",
-          links: [{ label: "Read it", href: "#" }],
-        },
-        {
-          title: "[Novel title]",
-          meta: "Bonus track · in progress",
-          notes: "[A one-line pitch for the novel.]",
-          links: [],
+          notes: "[What you write about there.]",
+          links: [{ label: "Read on Substack", href: "https://shainasahu.substack.com" }],
         },
       ],
     },
@@ -130,20 +128,6 @@ window.PORTFOLIO = {
           meta: "SWE intern · Jun – Aug 2024",
           notes:
             "A recruitment marketplace in Jaipur. Built an AI interview-simulation prototype to test a new product idea (React, Node.js, Python, speech and language APIs), cutting iteration time ~30%.",
-          links: [],
-        },
-        {
-          title: "Voice AI hackathon",
-          meta: "Runner-up · Take2",
-          notes:
-            "A real-time phone agent that screens job candidates' spoken English, assigns CEFR levels and writes evidence-backed reports for employers. LiveKit with Deepgram, Gemini and Cartesia, with accent-blind scoring that shifts under 5% with speech-to-text errors.",
-          links: [],
-        },
-        {
-          title: "ThatDress",
-          meta: "Project · computer vision",
-          notes:
-            "Visual search that turns outfit photos from social media into shoppable product recommendations. Trained on 490K+ fashion images, with YOLO fine-tuned to pick out each piece of clothing (up to 91% mAP50).",
           links: [],
         },
         {

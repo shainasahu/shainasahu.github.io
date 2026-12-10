@@ -10,7 +10,7 @@
   --rose: #e89ab3;
   --mauve: #b57fb8;
   --plum: #5b3a5e;
-  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --hand: "Delius", "Comic Sans MS", "Segoe Print", sans-serif;
   --body: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
@@ -53,18 +53,17 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 .hero h1 {
   margin: 0;
   font-family: var(--hand);
-  font-weight: 700;
-  font-size: clamp(3.6rem, 9.5vw, 8rem);
-  line-height: 0.85;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.5vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: var(--cream);
-  transform: rotate(-3deg);
-  transform-origin: left bottom;
   text-shadow: 0 0 30px rgba(255, 170, 130, 0.4), 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 .hero p {
   margin: 18px 0 0 6px;
   font-family: var(--hand);
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   color: var(--dim);
   text-shadow: 0 1px 8px rgba(10, 4, 8, .9), 0 0 2px rgba(10, 4, 8, .8);
 }
@@ -105,7 +104,7 @@ button { font: inherit; color: inherit; text-transform: inherit; }
   display: flex;
   gap: 16px;
   font-family: var(--hand);
-  font-size: 1.3rem;
+  font-size: .95rem;
 }
 .contact a, .panel a {
   color: inherit;
@@ -124,8 +123,7 @@ button { font: inherit; color: inherit; text-transform: inherit; }
   z-index: 2;
   pointer-events: none;
   font-family: var(--hand);
-  font-weight: 700;
-  font-size: 1.7rem;
+  font-size: 1.15rem;
   color: var(--pink);
   text-shadow: 0 0 12px rgba(246, 188, 205, .55), 0 2px 4px rgba(0, 0, 0, .6);
   white-space: nowrap;
@@ -198,9 +196,9 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 .panel-body { overflow-y: auto; padding: 30px 32px 8px; min-height: 0; }
 .panel h2 {
   font-family: var(--hand);
-  font-weight: 700;
-  font-size: 3.4rem;
-  line-height: .9;
+  font-weight: 400;
+  font-size: 2.3rem;
+  line-height: 1.05;
   margin: 0 0 10px;
   color: var(--plum);
 }
@@ -221,7 +219,7 @@ button { font: inherit; color: inherit; text-transform: inherit; }
   cursor: pointer;
 }
 .track-num { color: var(--rose); font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.track-title { font-family: var(--hand); font-weight: 600; font-size: 1.65rem; line-height: 1.05; }
+.track-title { font-family: var(--hand); font-size: 1.1rem; line-height: 1.25; }
 .track-meta { color: #8a6b72; font-size: .88rem; white-space: nowrap; }
 .track:hover .track-title,
 .track[aria-expanded="true"] .track-title {
@@ -233,7 +231,7 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 .notes { padding: 0 0 14px calc(2em + 10px); font-size: 1rem; line-height: 1.55; color: #5a4250; }
 .notes p { margin: 0 0 8px; }
 .notes .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.notes a { color: var(--plum); font-family: var(--hand); font-size: 1.3rem; }
+.notes a { color: var(--plum); font-family: var(--hand); font-size: .95rem; }
 
 .spotify { padding: 14px 20px 20px; }
 .spotify:empty, .spotify[hidden] { display: none; }
@@ -246,7 +244,7 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 /* ───────── phones ───────── */
 
 @media (max-width: 700px) {
-  .contact { top: 12px; bottom: auto; left: auto; right: 16px; font-size: 1.15rem; gap: 12px; }
+  .contact { top: 12px; bottom: auto; left: auto; right: 16px; font-size: .85rem; gap: 12px; }
   .scroll-cue { bottom: 28px; }
   .hero { top: 76px; }
   .panel {
@@ -262,8 +260,8 @@ button { font: inherit; color: inherit; text-transform: inherit; }
   }
   @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
   .panel-body { padding: 26px 22px 6px; }
-  .panel h2 { font-size: 2.9rem; }
-  .track-title { font-size: 1.5rem; }
+  .panel h2 { font-size: 2rem; }
+  .track-title { font-size: 1.02rem; }
   .spotify { padding: 10px 14px 14px; }
 }
 

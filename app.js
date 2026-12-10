@@ -195,7 +195,7 @@ async function init3D() {
 
   // canvas text needs the fonts first
   await Promise.race([
-    Promise.all([document.fonts.load('700 64px "Caveat"'), document.fonts.load('700 32px "DM Sans"')]),
+    Promise.all([document.fonts.load('400 64px "Delius"'), document.fonts.load('700 32px "DM Sans"')]),
     new Promise((r) => setTimeout(r, 2500)),
   ]);
 
@@ -792,10 +792,10 @@ async function init3D() {
     g.fillStyle = c.fg;
     g.textBaseline = "top";
     const pad = album.pattern === "lines" ? s * 0.19 : s * 0.08;
-    g.font = `700 ${Math.round(s * 0.2)}px Caveat, "Bradley Hand", cursive`;
+    g.font = `400 ${Math.round(s * 0.135)}px Delius, sans-serif`;
     const words = album.title.toLowerCase().split(" ");
-    words.forEach((w, i) => g.fillText(w, pad, s * 0.05 + i * s * 0.17));
-    g.font = `600 ${Math.round(s * 0.075)}px Caveat, "Bradley Hand", cursive`;
+    words.forEach((w, i) => g.fillText(w, pad, s * 0.08 + i * s * 0.16));
+    g.font = `400 ${Math.round(s * 0.05)}px Delius, sans-serif`;
     g.globalAlpha = 0.85;
     g.fillText(data.name.toLowerCase(), pad, s * 0.84);
     g.globalAlpha = 1;
@@ -828,10 +828,10 @@ async function init3D() {
     g.fillStyle = lum > 150 ? "#3a2230" : "#fbefe4";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.font = `700 ${Math.round(s * 0.072)}px Caveat, "Bradley Hand", cursive`;
+    g.font = `400 ${Math.round(s * 0.048)}px Delius, sans-serif`;
     const words = album.title.toLowerCase().split(" ");
     words.forEach((w, i) => g.fillText(w, c, c - s * 0.02 + i * s * 0.068 - (words.length > 1 ? s * 0.045 : 0)));
-    g.font = `600 ${Math.round(s * 0.032)}px Caveat, "Bradley Hand", cursive`;
+    g.font = `400 ${Math.round(s * 0.02)}px Delius, sans-serif`;
     g.fillText("side a · 33⅓", c, c + s * 0.1);
     g.fillStyle = "#e8e1da";
     g.beginPath();
