@@ -41,6 +41,7 @@ window.PORTFOLIO = {
         {
           title: "Liana",
           role: "Founder",
+          media: [{ image: "media/liana.jpg", alt: "a liana lesson: a girl and a cow on a farm, with the caption bye cow!" }],
           text: `Liana teaches young children to speak a new language through stories.
 
 The long-term goal is to help children everywhere learn to speak the languages they need. We're starting with English for Hindi-speaking families in India.`,
@@ -71,8 +72,8 @@ The long-term goal is to help children everywhere learn to speak the languages t
         {
           group: "Extracurriculars",
           title: "ADI",
-          role: "Committee Member and Mentorship Lead",
-          text: "I help run CodeCollab, ADI's program for student builders, and connect its teams with MBA mentors.",
+          role: "Committee Member and Initiative Lead",
+          text: "I previously led the mentorship program and CodeCollab, ADI's program for student builders.",
           links: [{ label: "adicu.com", href: "https://www.adicu.com/" }],
         },
         {
@@ -83,12 +84,12 @@ The long-term goal is to help children everywhere learn to speak the languages t
         {
           title: "Columbia in Tech",
           role: "Growth and Community",
-          text: "I grow Columbia's alumni-in-tech community and write profiles of its members.",
         },
         {
           group: "Projects",
           title: "CleanHands",
           text: "A concept for free sanitizer by every NYC subway car door, paid for by sponsors. Made for a design class.",
+          media: [{ image: "media/cleanhands-prototype.jpg", alt: "the cleanhands prototype slide: a steel sanitizer unit by a subway door, with its parts labelled" }],
           links: [
             { label: "video", href: "media/cleanhands.mp4" },
             { label: "pitch deck", href: "media/cleanhands-deck.pdf" },

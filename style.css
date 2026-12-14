@@ -220,6 +220,12 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 .paper-close:hover { background: rgba(0, 0, 0, .05); color: var(--deep); }
 
 .sec { min-height: var(--sec-h, auto); padding-bottom: calc(var(--line) * 2); }
+/* each section has its own faint colour, reaching the paper's edges; the ruled lines show through */
+.sec { box-shadow: 0 0 0 100vmax var(--tint, transparent); background: var(--tint, transparent); clip-path: inset(0 -100vmax); }
+#edtech { --tint: rgba(217, 140, 160, .17); }
+#student { --tint: rgba(150, 110, 175, .14); }
+#writer { --tint: rgba(236, 168, 105, .17); }
+#engineer { --tint: rgba(205, 180, 140, .2); }
 .sec h2 {
   margin: 0;
   font-weight: 600;
@@ -232,7 +238,7 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 
 .projects { list-style: none; margin: 0; padding: 0; }
 .p-group {
-  margin: var(--line) 0 0;
+  margin: calc(var(--line) * 2) 0 0;
   font-size: .8rem;
   font-weight: 600;
   letter-spacing: .08em;
@@ -240,7 +246,15 @@ button { font: inherit; color: inherit; text-transform: inherit; }
   color: var(--deep);
 }
 .sec h2 + .p-group { margin-top: 0; }
-.item + .item { margin-top: var(--line); } /* an empty ruled line between items */
+.item + .item { margin-top: var(--line); position: relative; } /* an empty ruled line between items… */
+.item + .item::before { /* …with a dotted line through it */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--line) * -.5);
+  border-top: 2px dotted rgba(122, 46, 92, .42);
+}
 .p-head { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: baseline; line-height: var(--line); }
 .p-title { font-weight: 500; font-size: 1.05rem; }
 .p-meta { font-size: .85rem; color: #8b7a83; white-space: nowrap; }
