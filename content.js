@@ -36,7 +36,7 @@ window.PORTFOLIO = {
       // cover colours: background, text, pattern accent, record label
       colors: { bg: "#d98ca0", fg: "#fff4ef", accent: "#ffe0ea", label: "#f9d3de" },
       pattern: "dots",
-      song: { uri: "spotify:track:1VI29k31nGdasgJ8BBpPu8", label: "oh! carol · neil sedaka" },
+      song: { uri: "spotify:track:5ee20xB17u8TX7IUWDNed6", label: "top of the world · carpenters" },
       tracks: [
         {
           title: "Liana",
@@ -68,7 +68,7 @@ I now lead its growth, including its social media.`,
       blurb: "CS at Columbia, with one foot in the startup world.",
       colors: { bg: "#6b4677", fg: "#fbeaff", accent: "#d9b8ea", label: "#d9b8ea" },
       pattern: "plaid",
-      song: { uri: "spotify:track:4HgReMuQv5J6XgrVVBMMIp", label: "falling in love · no na" },
+      song: { uri: "spotify:track:3L8sCmehYV3QaVJvEpP5ky", label: "autumn in new york · ella & louis" },
       tracks: [
         {
           title: "Columbia University",
@@ -126,7 +126,7 @@ I proposed and now write a series of researched posts for LinkedIn and Instagram
       blurb: "I write about AI, tech and education, and I've written fiction since I was a kid.",
       colors: { bg: "#f7eadf", fg: "#5b3a5e", accent: "#5b3a5e", label: "#b57fb8" },
       pattern: "lines",
-      song: { uri: "spotify:track:2MIpkAQVJqQIDf9k4YWoHR", label: "past life · ariana grande" },
+      song: { uri: "spotify:track:7yAslROTLRHGwuiLBpdErT", label: "it's my house · diana ross" },
       tracks: [
         {
           title: "Substack",
@@ -156,7 +156,7 @@ It helped me win my school's Writer of the Year award (the Bhupinder Hooja Troph
       blurb: "I've built AI tools, web apps and backends for startups and for Columbia.",
       colors: { bg: "#3a2440", fg: "#fbe6ee", accent: "#f2a7c3", label: "#f2a7c3" },
       pattern: "grid",
-      song: { uri: "spotify:track:69kOkLUCkxIZYexIgSG8rq", label: "get lucky · daft punk" },
+      song: { uri: "spotify:track:1XwAKjAZ1xDZOcuyZoqce4", label: "moon river · audrey hepburn" },
       tracks: [
         {
           title: "Network Tree",
