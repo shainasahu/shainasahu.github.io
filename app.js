@@ -22,7 +22,7 @@ function h(tag, props = {}, ...children) {
 
 const state = { current: null, playing: false, picked: false, paperOpen: false };
 try {
-  state.picked = localStorage.getItem("picked") === "1";
+  state.picked = sessionStorage.getItem("picked") === "1";
 } catch {}
 let three = null; // the 3d scene api, once ready
 
@@ -191,7 +191,7 @@ function selectAlbum(id, { scroll = false, project = null } = {}) {
   if (!state.picked) {
     state.picked = true;
     try {
-      localStorage.setItem("picked", "1");
+      sessionStorage.setItem("picked", "1");
     } catch {}
   }
   const wasOpen = state.paperOpen;
@@ -1141,7 +1141,7 @@ async function init3D() {
   let playing = false;
   let hasPlayed = false;
   try {
-    hasPlayed = localStorage.getItem("played") === "1";
+    hasPlayed = sessionStorage.getItem("played") === "1";
   } catch {}
   function setPlayingVisual(p) {
     playing = p;
@@ -1149,7 +1149,7 @@ async function init3D() {
     if (p && !hasPlayed) {
       hasPlayed = true;
       try {
-        localStorage.setItem("played", "1");
+        sessionStorage.setItem("played", "1");
       } catch {}
     }
   }
@@ -1485,7 +1485,7 @@ async function init3D() {
     pickEl.classList.toggle("show", wantPick);
     if (wantPick) {
       // just past the bottom edge of the record pile on screen
-      hintAnchor.copy(pickCenter).addScaledVector(screenDown.set(0, -1, 0).applyQuaternion(camera.quaternion), 0.4).project(camera);
+      hintAnchor.copy(pickCenter).addScaledVector(screenDown.set(0, -1, 0).applyQuaternion(camera.quaternion), 0.5).project(camera);
       const px = (hintAnchor.x * 0.5 + 0.5) * innerWidth;
       const py = (-hintAnchor.y * 0.5 + 0.5) * innerHeight;
       pickEl.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%)`;

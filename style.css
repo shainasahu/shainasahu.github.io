@@ -134,6 +134,14 @@ button { font: inherit; color: inherit; text-transform: inherit; }
 }
 .play-hint.show { opacity: 1; }
 .play-hint span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+/* "pick a record" sits by the records: a soft, light bubble so it reads clear of them */
+#pick-hint span {
+  padding: 4px 14px 6px;
+  border-radius: 999px;
+  background: rgba(255, 236, 244, .13);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
 @keyframes bob { 50% { transform: translateY(-5px); } }
 
 /* ───────── the notebook paper ───────── */
