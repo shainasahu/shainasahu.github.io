@@ -1168,7 +1168,7 @@ async function init3D() {
   let playing = false;
   let hasPlayed = false;
   try {
-    hasPlayed = sessionStorage.getItem("played") === "1";
+    hasPlayed = localStorage.getItem("played") === "1";
   } catch {}
   function setPlayingVisual(p) {
     playing = p;
@@ -1176,7 +1176,7 @@ async function init3D() {
     if (p && !hasPlayed) {
       hasPlayed = true;
       try {
-        sessionStorage.setItem("played", "1");
+        localStorage.setItem("played", "1");
       } catch {}
     }
   }
