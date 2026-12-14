@@ -20,82 +20,191 @@ function h(tag, props = {}, ...children) {
   return node;
 }
 
-const state = { current: null, playing: false };
+const state = { current: null, playing: false, picked: false, paperOpen: false };
+try {
+  state.picked = localStorage.getItem("picked") === "1";
+} catch {}
 let three = null; // the 3d scene api, once ready
 
-const panel = $("#panel");
-const panelBody = $("#panel-body");
+const paper = $("#paper");
+const paperScroll = $("#paper-scroll");
 const spotifyWrap = $("#spotify-wrap");
 
-// contact
+// contact, as icons
+const ICONS = {
+  email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+  github: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
+  substack: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>',
+};
 $("#contact").append(
-  ...data.contact.map((c) => h("a", { href: c.href, target: c.href.startsWith("mailto:") ? null : "_blank", rel: "noopener" }, c.label.toLowerCase()))
+  ...data.contact.map((c) => {
+    const key = c.label.toLowerCase();
+    const a = h("a", { href: c.href, target: c.href.startsWith("mailto:") ? null : "_blank", rel: "noopener", "aria-label": key, title: key });
+    a.innerHTML = ICONS[key] || key;
+    return a;
+  })
+);
+$("#hero").append(h("p", { class: "byline" }, data.byline), h("p", { class: "byline dim" }, data.byline2));
+
+/* ── the paper: all four sections, one after another ───────── */
+
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const projects = {}; // "edtech/liana" → { li, btn, body }
+
+function renderMedia(m) {
+  if (m.image) return h("figure", {}, h("img", { src: m.image, alt: m.alt || "", loading: "lazy" }), m.caption ? h("figcaption", {}, m.caption) : null);
+  if (m.youtube)
+    return h("div", { class: "embed" }, h("iframe", { src: `https://www.youtube-nocookie.com/embed/${m.youtube}`, title: m.caption || "video", allow: "fullscreen; picture-in-picture", loading: "lazy" }));
+  if (m.embed) return h("div", { class: "embed" }, h("iframe", { src: m.embed, title: m.caption || "embed", allow: "fullscreen", loading: "lazy" }));
+  return null;
+}
+
+function renderPaper() {
+  const sections = data.albums.map((album) => {
+    const list = h("ol", { class: "projects" });
+    album.tracks.forEach((t) => {
+      const key = `${album.id}/${slug(t.title)}`;
+      const head = [h("span", { class: "p-title" }, t.title), h("span", { class: "p-meta" }, t.meta || "")];
+      const paras = (t.notes || "").split(/\n\s*\n/).filter(Boolean);
+      const hasMore = paras.length || (t.links && t.links.length) || (t.media && t.media.length);
+      if (!hasMore) {
+        list.append(h("li", { id: key }, h("div", { class: "p-head static" }, ...head)));
+        return;
+      }
+      const body = h(
+        "div",
+        { class: "p-body", id: `body-${key}`, hidden: "" },
+        ...paras.map((p) => h("p", {}, p)),
+        ...(t.media || []).map(renderMedia),
+        t.links && t.links.length
+          ? h("ul", { class: "p-links" }, t.links.map((l) => h("li", {}, h("a", { href: l.href, target: "_blank", rel: "noopener" }, `${l.label} ↗`))))
+          : null
+      );
+      const btn = h(
+        "button",
+        { class: "p-head", type: "button", "aria-expanded": "false", "aria-controls": `body-${key}`, onclick: () => toggleProject(key) },
+        ...head,
+        h("span", { class: "p-chev", "aria-hidden": "true" })
+      );
+      const li = h("li", { id: key }, btn, body);
+      projects[key] = { li, btn, body, album };
+      list.append(li);
+    });
+    return h(
+      "section",
+      { class: "sec", id: album.id, "data-id": album.id },
+      h("h2", {}, album.title),
+      album.blurb ? h("p", { class: "blurb" }, album.blurb) : null,
+      list
+    );
+  });
+  paperScroll.replaceChildren(...sections);
+}
+renderPaper();
+
+function toggleProject(key, open) {
+  const p = projects[key];
+  if (!p) return;
+  const isOpen = p.btn.getAttribute("aria-expanded") === "true";
+  const want = open ?? !isOpen;
+  p.btn.setAttribute("aria-expanded", String(want));
+  p.body.hidden = !want;
+  history.replaceState(null, "", `#${want ? key : p.album.id}`);
+}
+
+// which section is the reader in? the last one whose top has passed the upper third
+let jumping = 0; // while we scroll the paper ourselves, don't second-guess it
+function sectionInView() {
+  const line = paperScroll.scrollTop + paperScroll.clientHeight * 0.33;
+  let id = data.albums[0].id;
+  paperScroll.querySelectorAll(".sec").forEach((sec) => {
+    if (sec.offsetTop <= line) id = sec.dataset.id;
+  });
+  // at the very bottom, it's the last one
+  if (paperScroll.scrollTop + paperScroll.clientHeight >= paperScroll.scrollHeight - 4) id = data.albums[data.albums.length - 1].id;
+  return id;
+}
+let scrollRaf = 0;
+paperScroll.addEventListener(
+  "scroll",
+  () => {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      if (Date.now() < jumping) return;
+      const id = sectionInView();
+      if (!state.current || state.current.id !== id) {
+        setCurrent(data.albums.find((a) => a.id === id));
+        history.replaceState(null, "", `#${id}`);
+      }
+    });
+  },
+  { passive: true }
 );
 
-function renderPanel(album) {
-  const list = h("ol", { class: "tracks" });
-  album.tracks.forEach((t, i) => {
-    const cells = [
-      h("span", { class: "track-num" }, String(i + 1).padStart(2, "0")),
-      h("span", { class: "track-title" }, t.title),
-      h("span", { class: "track-meta" }, t.meta || ""),
-    ];
-    // a track with nothing more to say is just a line, not a button
-    if (!t.notes && !(t.links && t.links.length)) {
-      list.append(h("li", {}, h("div", { class: "track static" }, ...cells)));
-      return;
-    }
-    const id = `notes-${album.id}-${i}`;
-    const notes = h(
-      "div",
-      { class: "notes", id, hidden: "" },
-      h("p", {}, t.notes),
-      t.links && t.links.length
-        ? h("ul", { class: "links" }, t.links.map((l) => h("li", {}, h("a", { href: l.href, target: "_blank", rel: "noopener" }, `${l.label} ↗`))))
-        : null
-    );
-    const btn = h(
-      "button",
-      {
-        class: "track",
-        type: "button",
-        "aria-expanded": "false",
-        "aria-controls": id,
-        onclick: () => {
-          const open = btn.getAttribute("aria-expanded") === "true";
-          btn.setAttribute("aria-expanded", String(!open));
-          notes.hidden = open;
-        },
-      },
-      ...cells
-    );
-    list.append(h("li", {}, btn, notes));
-  });
-  panelBody.replaceChildren(h("h2", {}, album.title), album.blurb ? h("p", { class: "blurb" }, album.blurb) : null, list);
-  panelBody.scrollTop = 0;
+// each section is at least one paper-height tall, so a picked section shows on its own
+// (kept to whole ruled lines so the text stays on the rules)
+const LINE = 32;
+function sizeSections() {
+  if (paper.hidden) return;
+  const h = Math.floor((paperScroll.clientHeight - LINE) / LINE) * LINE;
+  paperScroll.style.setProperty("--sec-h", `${h}px`);
+}
+addEventListener("resize", sizeSections);
+
+// scroll position that puts an element one ruled line below the top of the paper
+function topOf(el) {
+  return paperScroll.scrollTop + el.getBoundingClientRect().top - paperScroll.getBoundingClientRect().top - LINE;
 }
 
-function selectAlbum(id, { scroll = false } = {}) {
-  const album = data.albums.find((a) => a.id === id);
-  if (!album) return;
-  if (scroll) scrollToTop();
-  panel.hidden = false;
-  if (state.current === album) return;
-  state.current = album;
-  setPlaying(false);
-  renderPanel(album);
-  cueSong(album);
-  if (three) three.placeRecord(id);
-  history.replaceState(null, "", `#${id}`);
+function openPaper() {
+  paper.hidden = false;
+  sizeSections();
+  state.paperOpen = true;
+  document.body.classList.add("paper-open");
 }
-
 function closePanel() {
-  panel.hidden = true;
+  paper.hidden = true;
+  state.paperOpen = false;
+  document.body.classList.remove("paper-open");
 }
-$("#panel-close").addEventListener("click", closePanel);
+$("#paper-close").addEventListener("click", closePanel);
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") closePanel();
 });
+
+// put a record on the turntable; the old song stops, the new one waits for play
+function setCurrent(album) {
+  if (!album || state.current === album) return;
+  state.current = album;
+  setPlaying(false);
+  cueSong(album);
+  if (three) three.placeRecord(album.id);
+}
+
+// a record was picked (or a link opened): open the paper at that section
+function selectAlbum(id, { scroll = false, project = null } = {}) {
+  const album = data.albums.find((a) => a.id === id);
+  if (!album) return;
+  if (scroll) scrollToTop();
+  if (!state.picked) {
+    state.picked = true;
+    try {
+      localStorage.setItem("picked", "1");
+    } catch {}
+  }
+  const wasOpen = state.paperOpen;
+  openPaper();
+  setCurrent(album);
+  const key = project && projects[`${id}/${project}`] ? `${id}/${project}` : null;
+  if (key) toggleProject(key, true);
+  else history.replaceState(null, "", `#${id}`);
+  const target = key ? projects[key].li : document.getElementById(id);
+  jumping = Date.now() + 900;
+  // first open: jump straight there; already reading: glide
+  requestAnimationFrame(() => paperScroll.scrollTo({ top: topOf(target), behavior: wasOpen && !reduceMotion ? "smooth" : "auto" }));
+}
 
 // scroll all the way down = camera above the desk
 function scrollToTop() {
@@ -106,7 +215,11 @@ function scrollToTop() {
 function setPlaying(p) {
   state.playing = p;
   if (three) three.setPlaying(p);
+  const np = $("#now-playing");
+  np.classList.toggle("on", p);
+  np.setAttribute("aria-label", p ? "pause" : "play");
 }
+$("#now-playing").addEventListener("click", () => togglePlay());
 
 /* ── spotify: muted until the visitor presses play ─────────── */
 
@@ -137,6 +250,7 @@ function createController(uri) {
 function cueSong(album) {
   const uri = album.song && album.song.uri;
   spotifyWrap.hidden = !uri;
+  $("#np-label").textContent = (album.song && album.song.label) || "";
   if (!uri) {
     if (spotify.controller) spotify.controller.pause();
     return;
@@ -171,7 +285,9 @@ function togglePlay() {
    ════════════════════════════════════════════════════════════ */
 
 const DESK = { x: 0, z: -1.35, top: 0.78 };
-const WIN = { x: 0, y: 1.8, z: -2.2, w: 1.5, h: 1.2 };
+const WIN = { x: 0.6, y: 1.8, z: -2.2, w: 1.5, h: 1.2 };
+const BOARD = { x: -1.42, y: 1.82, w: 1.02, h: 0.74 };
+const FONT = '"Outfit", system-ui, sans-serif';
 const ARM_REST = 0.0;
 const ARM_PLAY = -0.62;
 
@@ -203,7 +319,7 @@ async function init3D() {
 
   // canvas text needs the fonts first
   await Promise.race([
-    Promise.all([document.fonts.load('400 64px "Delius"'), document.fonts.load('700 32px "DM Sans"')]),
+    Promise.all([document.fonts.load('600 64px "Outfit"'), document.fonts.load('400 32px "Outfit"')]),
     new Promise((r) => setTimeout(r, 2500)),
   ]);
 
@@ -428,18 +544,6 @@ async function init3D() {
       g.arc(r() * w, r() * hh * 0.5, r() * 1.5 + 0.3, 0, Math.PI * 2);
       g.fill();
     }
-    // moon, up and to the left so the spires have the sky to themselves
-    const mx = w * 0.2;
-    const my = hh * 0.17;
-    const mg = g.createRadialGradient(mx, my, 18, mx, my, 150);
-    mg.addColorStop(0, "rgba(255,236,214,.45)");
-    mg.addColorStop(1, "rgba(255,236,214,0)");
-    g.fillStyle = mg;
-    g.fillRect(0, 0, w, hh);
-    g.fillStyle = "#fff1dc";
-    g.beginPath();
-    g.arc(mx, my, 34, 0, Math.PI * 2);
-    g.fill();
     // city glow
     const haze = g.createLinearGradient(0, hh * 0.5, 0, hh);
     haze.addColorStop(0, "rgba(255,150,170,0)");
@@ -601,7 +705,7 @@ async function init3D() {
   add(mesh(new THREE.BoxGeometry(t, WIN.h, 0.09), frameMat), WIN.x + WIN.w / 2 + t / 2, WIN.y, fz);
   add(mesh(new THREE.BoxGeometry(0.035, WIN.h, 0.05), frameMat), WIN.x, WIN.y, fz);
   add(mesh(new THREE.BoxGeometry(WIN.w, 0.035, 0.05), frameMat), WIN.x, WIN.y, fz);
-  add(mesh(new THREE.BoxGeometry(WIN.w + 0.36, 0.045, 0.22), frameMat), WIN.x, WIN.y - WIN.h / 2 - t - 0.02, WIN.z + 0.11);
+  add(mesh(new THREE.BoxGeometry(WIN.w - 0.12, 0.045, 0.2), frameMat), WIN.x, WIN.y - WIN.h / 2 - t - 0.02, WIN.z + 0.1);
 
   // curtains + rod
   const curtainMat = std({ color: "#55284a", roughness: 1, side: THREE.DoubleSide });
@@ -620,8 +724,8 @@ async function init3D() {
   const bulbs = [];
   const bulbColors = ["#ffd59e", "#f6bccd", "#e2c2f2", "#ffe7c2"];
   const wirePts = [];
-  const L = -(WIN.w + 0.9) / 2;
-  const R = (WIN.w + 0.9) / 2;
+  const L = WIN.x - (WIN.w + 0.9) / 2;
+  const R = WIN.x + (WIN.w + 0.9) / 2;
   const loops = 3;
   for (let i = 0; i <= 120; i++) {
     const u = i / 120;
@@ -638,61 +742,135 @@ async function init3D() {
     bulbs.push({ gl, phase: i * 0.7 });
   }
 
-  // little plant on the sill
-  const potMat = std({ color: "#d98ca0", roughness: 0.8 });
-  const leafMat = std({ color: "#6f8f60", roughness: 0.9 });
-  function plant(x, y, z, s = 1) {
-    const g = new THREE.Group();
-    add(mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.12, 20), potMat), 0, 0.06, 0, g);
-    const r = rng(Math.round(x * 100));
-    for (let i = 0; i < 9; i++) {
-      const leaf = mesh(new THREE.SphereGeometry(0.05, 10, 8), leafMat);
-      leaf.scale.set(0.45, 1.6, 0.18);
-      const a = (i / 9) * Math.PI * 2;
-      leaf.position.set(Math.cos(a) * 0.04, 0.17 + r() * 0.05, Math.sin(a) * 0.04);
-      leaf.rotation.set(Math.sin(a) * 0.6, a, -Math.cos(a) * 0.6);
-      g.add(leaf);
-    }
-    g.scale.setScalar(s);
-    return add(g, x, y, z);
-  }
-  plant(WIN.x - 0.5, WIN.y - WIN.h / 2 - 0.07, WIN.z + 0.12);
-
-  // framed art on the wall, right of the window
-  const artTex = tex(300, 380, (g, w, hh) => {
-    g.fillStyle = "#f3e2d3";
+  // cork board on the wall: name + byline, pinned neatly
+  const frameWood = std({ map: woodTex("#3a2016", "#1a0c06", "#5a3424", { seed: 12 }), roughness: 0.6 });
+  const PX = 1400; // texture px per world unit
+  const boardTex = tex(Math.round(BOARD.w * PX), Math.round(BOARD.h * PX), (g, w, hh) => {
+    const r = rng(17);
+    g.fillStyle = "#a9794f";
     g.fillRect(0, 0, w, hh);
-    const arch = (cx, cy, r, col) => {
-      g.fillStyle = col;
+    for (let i = 0; i < 26000; i++) {
+      const d = r();
+      g.fillStyle = d < 0.5 ? `rgba(70,40,20,${r() * 0.35})` : `rgba(225,185,140,${r() * 0.3})`;
+      g.fillRect(r() * w, r() * hh, 1 + r() * 2.5, 1 + r() * 2.5);
+    }
+    const shadow = (x, y, cw, ch) => {
+      g.save();
+      g.shadowColor = "rgba(30,15,8,.45)";
+      g.shadowBlur = 16;
+      g.shadowOffsetY = 6;
+      g.fillStyle = "#fbf7f1";
+      g.fillRect(x, y, cw, ch);
+      g.restore();
+    };
+    const pin = (x, y) => {
+      g.fillStyle = "rgba(0,0,0,.3)";
       g.beginPath();
-      g.arc(cx, cy, r, Math.PI, 0);
-      g.lineTo(cx + r, hh);
-      g.lineTo(cx - r, hh);
+      g.arc(x + 3, y + 5, 11, 0, Math.PI * 2);
+      g.fill();
+      const pg = g.createRadialGradient(x - 3, y - 3, 1, x, y, 11);
+      pg.addColorStop(0, "#c46a94");
+      pg.addColorStop(1, "#6e2650");
+      g.fillStyle = pg;
+      g.beginPath();
+      g.arc(x, y, 11, 0, Math.PI * 2);
       g.fill();
     };
-    arch(150, 250, 110, "#e89ab3");
-    arch(150, 270, 78, "#b57fb8");
-    arch(150, 290, 46, "#5b3a5e");
-    g.fillStyle = "#f2a76b";
-    g.beginPath();
-    g.arc(220, 90, 30, 0, Math.PI * 2);
-    g.fill();
+    const wrap = (text, maxW) => {
+      const words = text.split(" ");
+      const lines = [];
+      let line = "";
+      for (const wd of words) {
+        const test = line ? line + " " + wd : wd;
+        if (g.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = wd;
+        } else line = test;
+      }
+      lines.push(line);
+      return lines;
+    };
+    // the name card
+    const nx = w * 0.08, ny = hh * 0.1, nw = w * 0.84, nh = hh * 0.36;
+    shadow(nx, ny, nw, nh);
+    g.fillStyle = "#2b2127";
+    g.textBaseline = "middle";
+    let fs = nh * 0.5;
+    g.font = `600 ${fs}px ${FONT}`;
+    const name = data.name.toLowerCase();
+    while (g.measureText(name).width > nw * 0.86) g.font = `600 ${(fs *= 0.95)}px ${FONT}`;
+    g.fillText(name, nx + nw * 0.07, ny + nh * 0.53);
+    pin(nx + nw / 2, ny + 22);
+    // the byline card, smaller, below and to the left
+    const bx = w * 0.08, by = hh * 0.54, bw = w * 0.56, bh = hh * 0.38;
+    shadow(bx, by, bw, bh);
+    g.textBaseline = "alphabetic";
+    g.fillStyle = "#3a2d33";
+    g.font = `400 ${bh * 0.155}px ${FONT}`;
+    const lines = wrap(data.byline.toLowerCase(), bw * 0.86);
+    const top = by + bh / 2 - ((lines.length - 1) * bh * 0.21) / 2 + bh * 0.05;
+    lines.forEach((ln, i) => g.fillText(ln, bx + bw * 0.07, top + i * bh * 0.21));
+    pin(bx + bw / 2, by + 22);
+    // a small note: where i study
+    if (data.byline2) {
+      const cx = w * 0.68, cy = hh * 0.58, cw = w * 0.25, ch = hh * 0.3;
+      g.save();
+      g.shadowColor = "rgba(30,15,8,.45)";
+      g.shadowBlur = 16;
+      g.shadowOffsetY = 6;
+      g.fillStyle = "#f3e6ea";
+      g.fillRect(cx, cy, cw, ch);
+      g.restore();
+      g.fillStyle = "#7a2e5c";
+      g.textBaseline = "middle";
+      const f = ch * 0.2;
+      g.font = `500 ${f}px ${FONT}`;
+      const nl = wrap(data.byline2.toLowerCase(), cw * 0.84);
+      g.textAlign = "center";
+      nl.forEach((ln, i) => g.fillText(ln, cx + cw / 2, cy + ch * 0.56 + (i - (nl.length - 1) / 2) * f * 1.25));
+      g.textAlign = "left";
+      pin(cx + cw / 2, cy + 20);
+    }
   });
-  const frameWood = std({ map: woodTex("#3a2016", "#1a0c06", "#5a3424", { seed: 12 }), roughness: 0.6 });
-  add(mesh(new THREE.BoxGeometry(0.5, 0.62, 0.03), frameWood), 1.55, 1.85, WIN.z + 0.02);
-  add(new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.54), std({ map: artTex, roughness: 0.9 })), 1.55, 1.85, WIN.z + 0.04);
+  const bf = 0.045; // frame thickness
+  add(mesh(new THREE.BoxGeometry(BOARD.w + 2 * bf, BOARD.h + 2 * bf, 0.035), frameWood), BOARD.x, BOARD.y, WIN.z + 0.02);
+  add(
+    mesh(new THREE.PlaneGeometry(BOARD.w, BOARD.h), std({ map: boardTex, emissiveMap: boardTex, emissive: "#ffffff", emissiveIntensity: 0.32, roughness: 0.95 }), { cast: false }),
+    BOARD.x,
+    BOARD.y,
+    WIN.z + 0.04
+  );
+  // a soft wash of light so it reads in the dark room
+  const boardLight = new THREE.SpotLight("#ffd6b8", 2.2, 3.2, 0.5, 0.9, 1.4);
+  boardLight.position.set(BOARD.x - 0.2, BOARD.y + 0.9, WIN.z + 1.1);
+  boardLight.target.position.set(BOARD.x, BOARD.y, WIN.z);
+  scene.add(boardLight, boardLight.target);
 
-  // wall shelf with books on the left
-  add(mesh(new THREE.BoxGeometry(0.8, 0.03, 0.2), frameWood), -1.6, 1.55, WIN.z + 0.1);
+  // wall shelf under the cork board: books and a little plant
+  const shelfY = BOARD.y - BOARD.h / 2 - 0.3;
+  add(mesh(new THREE.BoxGeometry(0.8, 0.03, 0.2), frameWood), BOARD.x, shelfY, WIN.z + 0.1);
   const bookColors = ["#6b4677", "#e89ab3", "#efd9c3", "#b57fb8", "#5b3a5e", "#d98ca0"];
-  let bx = -1.92;
+  let bx = BOARD.x - 0.32;
   bookColors.forEach((c, i) => {
     const bw = 0.04 + (i % 3) * 0.012;
     const bh = 0.17 + ((i * 37) % 5) * 0.015;
-    add(mesh(new THREE.BoxGeometry(bw, bh, 0.15), std({ color: c, roughness: 0.8 })), bx + bw / 2, 1.565 + bh / 2, WIN.z + 0.1);
+    add(mesh(new THREE.BoxGeometry(bw, bh, 0.15), std({ color: c, roughness: 0.8 })), bx + bw / 2, shelfY + 0.015 + bh / 2, WIN.z + 0.1);
     bx += bw + 0.006;
   });
-  plant(-1.42, 1.565, WIN.z + 0.1, 0.8);
+  const potMat = std({ color: "#d98ca0", roughness: 0.8 });
+  const leafMat = std({ color: "#6f8f60", roughness: 0.9 });
+  const plant = add(new THREE.Group(), BOARD.x + 0.22, shelfY + 0.015, WIN.z + 0.1);
+  add(mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.12, 20), potMat), 0, 0.06, 0, plant);
+  const pr = rng(142);
+  for (let i = 0; i < 9; i++) {
+    const leaf = mesh(new THREE.SphereGeometry(0.05, 10, 8), leafMat);
+    leaf.scale.set(0.45, 1.6, 0.18);
+    const a = (i / 9) * Math.PI * 2;
+    leaf.position.set(Math.cos(a) * 0.04, 0.17 + pr() * 0.05, Math.sin(a) * 0.04);
+    leaf.rotation.set(Math.sin(a) * 0.6, a, -Math.cos(a) * 0.6);
+    plant.add(leaf);
+  }
+  plant.scale.setScalar(0.8);
 
   /* ── desk ────────────────────────────────────────────────── */
   const walnut = std({ map: woodTex("#6a3f27", "#2f170c", "#8c5a3a", { seed: 2 }), roughness: 0.55 });
@@ -715,9 +893,9 @@ async function init3D() {
   const handle = add(mesh(new THREE.TorusGeometry(0.024, 0.007, 8, 20), cream), 0.785, DESK.top + 0.05, -1.04);
   handle.rotation.y = Math.PI / 2;
   add(new THREE.Mesh(new THREE.CircleGeometry(0.034, 20), std({ color: "#4a2a1c", roughness: 0.2 })), 0.74, DESK.top + 0.085, -1.04).rotation.x = -Math.PI / 2;
-  const book = add(mesh(new THREE.BoxGeometry(0.2, 0.014, 0.27), std({ color: "#6b4677", roughness: 0.8 })), 0.66, DESK.top + 0.007, -1.33);
+  const book = add(mesh(new THREE.BoxGeometry(0.2, 0.014, 0.27), std({ color: "#6b4677", roughness: 0.8 })), 0.62, DESK.top + 0.007, -1.33);
   book.rotation.y = 0.25;
-  const pen = add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.16, 8), std({ color: "#f6bccd" })), 0.69, DESK.top + 0.018, -1.33);
+  const pen = add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.16, 8), std({ color: "#f6bccd" })), 0.65, DESK.top + 0.018, -1.33);
   pen.rotation.set(Math.PI / 2, 0, 0.9);
 
   /* ── turntable ───────────────────────────────────────────── */
@@ -800,10 +978,10 @@ async function init3D() {
     g.fillStyle = c.fg;
     g.textBaseline = "top";
     const pad = album.pattern === "lines" ? s * 0.19 : s * 0.08;
-    g.font = `400 ${Math.round(s * 0.135)}px Delius, sans-serif`;
+    g.font = `600 ${Math.round(s * 0.12)}px ${FONT}`;
     const words = album.title.toLowerCase().split(" ");
     words.forEach((w, i) => g.fillText(w, pad, s * 0.08 + i * s * 0.16));
-    g.font = `400 ${Math.round(s * 0.05)}px Delius, sans-serif`;
+    g.font = `500 ${Math.round(s * 0.045)}px ${FONT}`;
     g.globalAlpha = 0.85;
     g.fillText(data.name.toLowerCase(), pad, s * 0.84);
     g.globalAlpha = 1;
@@ -836,10 +1014,10 @@ async function init3D() {
     g.fillStyle = lum > 150 ? "#3a2230" : "#fbefe4";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.font = `400 ${Math.round(s * 0.048)}px Delius, sans-serif`;
+    g.font = `600 ${Math.round(s * 0.046)}px ${FONT}`;
     const words = album.title.toLowerCase().split(" ");
     words.forEach((w, i) => g.fillText(w, c, c - s * 0.02 + i * s * 0.068 - (words.length > 1 ? s * 0.045 : 0)));
-    g.font = `400 ${Math.round(s * 0.02)}px Delius, sans-serif`;
+    g.font = `500 ${Math.round(s * 0.02)}px ${FONT}`;
     g.fillText("side a · 33⅓", c, c + s * 0.1);
     g.fillStyle = "#e8e1da";
     g.beginPath();
@@ -959,7 +1137,7 @@ async function init3D() {
     } else flyToPlatter(rec);
   }
 
-  /* ── playing: led, floating notes, and a one-time "play me" ─ */
+  /* ── playing: led, floating notes, and a one-time "play some music" ─ */
   let playing = false;
   let hasPlayed = false;
   try {
@@ -1047,12 +1225,18 @@ async function init3D() {
   );
   hintRing.rotation.x = -Math.PI / 2;
   const hintEl = $("#play-hint");
+  const pickEl = $("#pick-hint");
+  // middle of the four sleeves, for the first-visit "pick a record"
+  const pickCenter = new THREE.Vector3(SLOTS.reduce((a, s) => a + s.x, 0) / 4, DESK.top + 0.02, SLOTS.reduce((a, s) => a + s.z, 0) / 4);
   const hintAnchor = new THREE.Vector3();
   const screenDown = new THREE.Vector3();
   let hintOn = 0;
 
   /* ── camera: front of the room → above the desk ─────────── */
   const pose = { front: {}, top: {} };
+  let isPortrait = false;
+  let paperT = 0; // 0 = whole desk, 1 = strip above the paper (phones)
+  let coverTurn = null;
   function computePoses() {
     const aspect = innerWidth / innerHeight;
     const portrait = aspect < 0.9;
@@ -1062,8 +1246,15 @@ async function init3D() {
     const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
 
     pose.front = portrait
-      ? { pos: new THREE.Vector3(0.05, 1.5, 1.35), look: new THREE.Vector3(0, 1.32, -1.7), up: new THREE.Vector3(0, 1, 0) }
-      : { pos: new THREE.Vector3(-0.15, 1.45, 1.2), look: new THREE.Vector3(0.05, 1.3, -1.6), up: new THREE.Vector3(0, 1, 0) };
+      ? { pos: new THREE.Vector3(0.32, 1.88, 1.35), look: new THREE.Vector3(0.3, 1.78, -1.7), up: new THREE.Vector3(0, 1, 0) }
+      : (() => {
+          // fit from the left curtain to the cork board, with a little air
+          const left = Math.min(WIN.x - WIN.w / 2 - 0.5, BOARD.x - BOARD.w / 2 - 0.1);
+          const right = Math.max(WIN.x + WIN.w / 2 + 0.5, BOARD.x + BOARD.w / 2 + 0.1);
+          const mid = (left + right) / 2;
+          const dist = Math.max(3.4, (right - left) / 2 / (half * aspect) + 0.1);
+          return { pos: new THREE.Vector3(mid - 0.15, 1.56, WIN.z + dist), look: new THREE.Vector3(mid, 1.48, -1.6), up: new THREE.Vector3(0, 1, 0) };
+        })();
 
     // the bit of desk with the records + turntable
     const cx = -0.21;
@@ -1081,17 +1272,22 @@ async function init3D() {
       up = new THREE.Vector3(1, 0, 0);
     } else {
       // leave room on the right for the liner notes
-      d = Math.max(spanX / (0.52 * 2 * half * aspect), spanZ / (0.86 * 2 * half));
+      d = Math.max(spanX / (0.48 * 2 * half * aspect), spanZ / (0.86 * 2 * half));
       const wWorld = 2 * d * half * aspect;
-      target = new THREE.Vector3(cx + 0.21 * wWorld, DESK.top, cz);
+      target = new THREE.Vector3(cx + 0.24 * wWorld, DESK.top, cz);
       up = new THREE.Vector3(0, 0, -1);
     }
-    pose.top = { pos: new THREE.Vector3(target.x, DESK.top + d, target.z + 0.001), look: target, up };
-
-    // keep cover text upright for each orientation
-    Object.values(records).forEach((r) => {
-      r.coverTex.rotation = portrait ? -Math.PI / 2 : 0;
-    });
+    pose.topClosed = { pos: new THREE.Vector3(target.x, DESK.top + d, target.z + 0.001), look: target.clone(), up: up.clone() };
+    pose.top = { pos: pose.topClosed.pos.clone(), look: pose.topClosed.look.clone(), up: pose.topClosed.up.clone() };
+    isPortrait = portrait;
+    if (portrait) {
+      // with the paper open, the desk becomes a slim strip across the top of the screen
+      const ds = (spanX + 0.08) / (2 * half * aspect);
+      const hW = 2 * ds * half;
+      const t2 = new THREE.Vector3(cx, DESK.top, cz + (0.5 - 0.17) * hW);
+      pose.topStrip = { pos: new THREE.Vector3(t2.x, DESK.top + ds, t2.z + 0.001), look: t2, up: new THREE.Vector3(0, 0, -1) };
+    }
+    coverTurn = null; // re-apply below
     renderer.setSize(innerWidth, innerHeight, false);
   }
   computePoses();
@@ -1172,7 +1368,31 @@ async function init3D() {
 
     p += (pTarget - p) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 4.5));
     const k = smooth(0, 0.96, p);
+
+    // phones: slide the desk up into a strip while the paper is open
+    const wantT = isPortrait && state.paperOpen ? 1 : 0;
+    paperT += (wantT - paperT) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 5));
+    if (isPortrait) {
+      const e = ease(paperT);
+      pose.top.pos.lerpVectors(pose.topClosed.pos, pose.topStrip.pos, e);
+      pose.top.look.lerpVectors(pose.topClosed.look, pose.topStrip.look, e);
+      pose.top.up.lerpVectors(pose.topClosed.up, pose.topStrip.up, e).normalize();
+    }
+    // keep cover text upright, whichever way the desk is turned
+    const turn = isPortrait && paperT < 0.5 ? -Math.PI / 2 : 0;
+    if (turn !== coverTurn) {
+      coverTurn = turn;
+      Object.values(records).forEach((r) => (r.coverTex.rotation = turn));
+    }
     placeCamera(k);
+
+    // the paper belongs to the view from above
+    if (state.paperOpen) {
+      const vis = smooth(0.8, 0.97, k);
+      paper.style.opacity = String(vis);
+      paper.style.visibility = vis < 0.02 ? "hidden" : "";
+      paper.inert = vis < 0.5;
+    }
 
     hero.style.opacity = String(1 - smooth(0, 0.22, p));
     hero.style.transform = `translateY(${-p * 120}px)`;
@@ -1244,7 +1464,7 @@ async function init3D() {
       n.sp.scale.setScalar(n.size * (0.6 + 0.6 * t));
     }
 
-    // "play me": until the very first play, and only once we're above the desk
+    // "play some music": until the very first play, and only once we're above the desk
     const wantHint = onPlatter && !playing && !hasPlayed && k > 0.85 ? 1 : 0;
     hintOn += (wantHint - hintOn) * (1 - Math.exp(-dt * 5));
     hintRing.material.opacity = hintOn * (0.3 + 0.3 * Math.sin(time * 3.2));
@@ -1258,6 +1478,17 @@ async function init3D() {
       const hx = (hintAnchor.x * 0.5 + 0.5) * innerWidth;
       const hy = (-hintAnchor.y * 0.5 + 0.5) * innerHeight;
       hintEl.style.transform = `translate(${hx}px, ${hy}px) translate(-50%, -50%)`;
+    }
+
+    // first visit: say the records can be picked, until one is
+    const wantPick = !state.picked && !state.current && k > 0.85;
+    pickEl.classList.toggle("show", wantPick);
+    if (wantPick) {
+      // just past the bottom edge of the record pile on screen
+      hintAnchor.copy(pickCenter).addScaledVector(screenDown.set(0, -1, 0).applyQuaternion(camera.quaternion), 0.4).project(camera);
+      const px = (hintAnchor.x * 0.5 + 0.5) * innerWidth;
+      const py = (-hintAnchor.y * 0.5 + 0.5) * innerHeight;
+      pickEl.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%)`;
     }
 
     // twinkle + lamp flicker
@@ -1288,5 +1519,5 @@ function canvas_ready() {
 }
 
 // deep link: /#writer
-const fromHash = location.hash.slice(1);
-if (fromHash) selectAlbum(fromHash);
+const [fromHash, fromProject] = decodeURIComponent(location.hash.slice(1)).split("/");
+if (fromHash) selectAlbum(fromHash, { project: fromProject || null });

@@ -10,6 +10,9 @@
 
 window.PORTFOLIO = {
   name: "Shaina Sahu",
+  // the short bio pinned on the cork board (and under your name on phones)
+  byline: "Engineer and founder, building tools for how kids learn.",
+  byline2: "CS @ Columbia",
 
   contact: [
     { label: "Email", href: "mailto:ss7017@columbia.edu" },
