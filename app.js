@@ -53,7 +53,7 @@ const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 const projects = {}; // "edtech/liana" → { li, album }, for links straight to one item
 
 function renderMedia(m) {
-  if (m.image) return h("figure", {}, h("img", { src: m.image, alt: m.alt || "", loading: "lazy" }), m.caption ? h("figcaption", {}, m.caption) : null);
+  if (m.image) return h("figure", { class: m.small ? "small" : null }, h("img", { src: m.image, alt: m.alt || "", loading: "lazy" }), m.caption ? h("figcaption", {}, m.caption) : null);
   if (m.video)
     return h(
       "figure",

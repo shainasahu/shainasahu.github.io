@@ -8,7 +8,7 @@
 //   text            a line or a short paragraph; a blank line starts a new paragraph
 //   links           [{ label, href }]
 //   group           a small heading over this item and the ones after it (e.g. "Education")
-//   media           optional: [{ image, alt, caption }] or [{ video, poster, caption }] or [{ youtube: "id" }]
+//   media           optional: [{ image, alt, caption, small }] or [{ video, poster, caption }] or [{ youtube: "id" }]
 //
 // Songs: open the song in Spotify → Share → Copy Song Link.
 // The link looks like https://open.spotify.com/track/XXXXXXXX
@@ -73,10 +73,12 @@ The long-term goal is to help children everywhere learn to speak the languages t
           title: "ADI",
           role: "Committee Member and Mentorship Lead",
           text: "I help run CodeCollab, ADI's program for student builders, and connect its teams with MBA mentors.",
+          links: [{ label: "adicu.com", href: "https://www.adicu.com/" }],
         },
         {
           title: "Cursor",
           role: "Campus Lead at Columbia",
+          links: [{ label: "cursor.com", href: "https://cursor.com/" }],
         },
         {
           title: "Columbia in Tech",
@@ -120,6 +122,7 @@ The long-term goal is to help children everywhere learn to speak the languages t
         {
           title: "Pearls of Wisdom",
           text: "A 60,000-word YA fantasy novel I wrote and self-published at 16.",
+          media: [{ image: "media/pearls-of-wisdom.jpg", alt: "the cover of pearls of wisdom", small: true }],
           links: [{ label: "amazon", href: "https://www.amazon.in/dp/B0B728F7Y2" }],
         },
       ],
