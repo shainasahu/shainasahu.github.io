@@ -10,8 +10,9 @@
 
 window.PORTFOLIO = {
   name: "Shaina Sahu",
-  // the short bio pinned on the cork board (and under your name on phones)
-  byline: "Engineer and founder, building tools for how kids learn.",
+  // what the cork board says (on phones, it shows as text instead)
+  greeting: "hi, i'm shaina",
+  byline: "building technology for education",
   byline2: "CS @ Columbia",
 
   contact: [

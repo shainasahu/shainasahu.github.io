@@ -754,12 +754,12 @@ async function init3D() {
       g.fillStyle = d < 0.5 ? `rgba(70,40,20,${r() * 0.35})` : `rgba(225,185,140,${r() * 0.3})`;
       g.fillRect(r() * w, r() * hh, 1 + r() * 2.5, 1 + r() * 2.5);
     }
-    const shadow = (x, y, cw, ch) => {
+    const shadow = (x, y, cw, ch, paper = "#fbf7f1") => {
       g.save();
       g.shadowColor = "rgba(30,15,8,.45)";
       g.shadowBlur = 16;
       g.shadowOffsetY = 6;
-      g.fillStyle = "#fbf7f1";
+      g.fillStyle = paper;
       g.fillRect(x, y, cw, ch);
       g.restore();
     };
@@ -797,19 +797,19 @@ async function init3D() {
     g.textBaseline = "middle";
     let fs = nh * 0.5;
     g.font = `600 ${fs}px ${FONT}`;
-    const name = data.name.toLowerCase();
+    const name = (data.greeting || data.name).toLowerCase();
     while (g.measureText(name).width > nw * 0.86) g.font = `600 ${(fs *= 0.95)}px ${FONT}`;
     g.fillText(name, nx + nw * 0.07, ny + nh * 0.53);
     pin(nx + nw / 2, ny + 22);
     // the byline card, smaller, below and to the left
     const bx = w * 0.08, by = hh * 0.54, bw = w * 0.56, bh = hh * 0.38;
-    shadow(bx, by, bw, bh);
+    shadow(bx, by, bw, bh, "#f9e3cd");
     g.textBaseline = "alphabetic";
     g.fillStyle = "#3a2d33";
-    g.font = `400 ${bh * 0.155}px ${FONT}`;
+    g.font = `400 ${bh * 0.19}px ${FONT}`;
     const lines = wrap(data.byline.toLowerCase(), bw * 0.86);
-    const top = by + bh / 2 - ((lines.length - 1) * bh * 0.21) / 2 + bh * 0.05;
-    lines.forEach((ln, i) => g.fillText(ln, bx + bw * 0.07, top + i * bh * 0.21));
+    const top = by + bh / 2 - ((lines.length - 1) * bh * 0.25) / 2 + bh * 0.06;
+    lines.forEach((ln, i) => g.fillText(ln, bx + bw * 0.08, top + i * bh * 0.25));
     pin(bx + bw / 2, by + 22);
     // a small note: where i study
     if (data.byline2) {
@@ -861,7 +861,7 @@ async function init3D() {
   const leafMat = std({ color: "#6f8f60", roughness: 0.9 });
   const plant = add(new THREE.Group(), BOARD.x + 0.22, shelfY + 0.015, WIN.z + 0.1);
   add(mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.12, 20), potMat), 0, 0.06, 0, plant);
-  const pr = rng(142);
+  const pr = rng(-142); // same leaves as the original shelf plant
   for (let i = 0; i < 9; i++) {
     const leaf = mesh(new THREE.SphereGeometry(0.05, 10, 8), leafMat);
     leaf.scale.set(0.45, 1.6, 0.18);
