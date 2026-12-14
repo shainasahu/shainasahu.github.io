@@ -53,7 +53,7 @@ const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 const projects = {}; // "edtech/liana" → { li, album }, for links straight to one item
 
 function renderMedia(m) {
-  if (m.image) return h("figure", { class: m.small ? "small" : null }, h("img", { src: m.image, alt: m.alt || "", loading: "lazy" }), m.caption ? h("figcaption", {}, m.caption) : null);
+  if (m.image) return h("figure", { class: m.small ? "small" : null }, h("img", { src: m.image, alt: m.alt || "", loading: "lazy", style: m.width ? `width:${m.width}px` : null }), m.caption ? h("figcaption", {}, m.caption) : null);
   if (m.video)
     return h(
       "figure",
@@ -165,8 +165,9 @@ paperScroll.addEventListener(
 const LINE = 32;
 function sizeSections() {
   if (paper.hidden) return;
-  const h = Math.floor((paperScroll.clientHeight - LINE) / LINE) * LINE;
-  paperScroll.style.setProperty("--sec-h", `${h}px`);
+  // a sheet fills the paper's view, less the gaps around it
+  const pad = parseFloat(getComputedStyle(paperScroll).paddingTop) * 2;
+  paperScroll.style.setProperty("--sec-h", `${paperScroll.clientHeight - pad}px`);
 }
 addEventListener("resize", sizeSections);
 
@@ -181,8 +182,10 @@ const snapFigures = new ResizeObserver((entries) => {
 paperScroll.querySelectorAll(".p-body figure, .p-body .embed").forEach((f) => snapFigures.observe(f));
 
 // scroll position that puts an element one ruled line below the top of the paper
+// a sheet goes to the top with just the gap above it; an item, one ruled line below the top
 function topOf(el) {
-  return paperScroll.scrollTop + el.getBoundingClientRect().top - paperScroll.getBoundingClientRect().top - LINE;
+  const off = el.classList.contains("sec") ? parseFloat(getComputedStyle(paperScroll).paddingTop) : LINE;
+  return paperScroll.scrollTop + el.getBoundingClientRect().top - paperScroll.getBoundingClientRect().top - off;
 }
 
 function openPaper() {

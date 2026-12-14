@@ -8,7 +8,7 @@
 //   text            a line or a short paragraph; a blank line starts a new paragraph
 //   links           [{ label, href }]
 //   group           a small heading over this item and the ones after it (e.g. "Education")
-//   media           optional: [{ image, alt, caption, small }] or [{ video, poster, caption }] or [{ youtube: "id" }]
+//   media           optional: [{ image, alt, caption, small, width }] or [{ video, poster, caption }] or [{ youtube: "id" }]
 //
 // Songs: open the song in Spotify → Share → Copy Song Link.
 // The link looks like https://open.spotify.com/track/XXXXXXXX
@@ -41,7 +41,7 @@ window.PORTFOLIO = {
         {
           title: "Liana",
           role: "Founder",
-          media: [{ image: "media/liana.jpg", alt: "a liana lesson: a girl and a cow on a farm, with the caption bye cow!" }],
+          media: [{ image: "media/liana.jpg", alt: "a liana lesson: a girl and a cow on a farm, with the caption bye cow!", small: true, width: 150 }],
           text: `Liana teaches young children to speak a new language through stories.
 
 The long-term goal is to help children everywhere learn to speak the languages they need. We're starting with English for Hindi-speaking families in India.`,
@@ -89,7 +89,7 @@ The long-term goal is to help children everywhere learn to speak the languages t
           group: "Projects",
           title: "CleanHands",
           text: "A concept for free sanitizer by every NYC subway car door, paid for by sponsors. Made for a design class.",
-          media: [{ image: "media/cleanhands-prototype.jpg", alt: "the cleanhands prototype slide: a steel sanitizer unit by a subway door, with its parts labelled" }],
+          media: [{ image: "media/cleanhands-unit.jpg", alt: "the cleanhands dispenser: a steel unit with ad screens, a tap reader and a fill level", small: true }],
           links: [
             { label: "video", href: "media/cleanhands.mp4" },
             { label: "pitch deck", href: "media/cleanhands-deck.pdf" },
