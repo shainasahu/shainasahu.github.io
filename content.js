@@ -88,7 +88,7 @@ The long-term goal is to help children everywhere learn to speak the languages t
         {
           group: "Projects",
           title: "CleanHands",
-          text: "A concept for free sanitizer by every NYC subway car door, paid for by sponsors. Made for a design class.",
+          text: "A concept for free sanitizer by every NYC subway car door, paid for by sponsors. Made for human-centered design and innovation (ieme 4200).",
           media: [{ image: "media/cleanhands-unit.jpg", alt: "the cleanhands dispenser: a steel unit with ad screens, a tap reader and a fill level", small: true }],
           links: [
             { label: "video", href: "media/cleanhands.mp4" },
@@ -103,7 +103,7 @@ The long-term goal is to help children everywhere learn to speak the languages t
         },
         {
           title: "Crazy Eights",
-          text: "An online multiplayer card game built in OCaml for a game development class.",
+          text: "An online multiplayer card game, made for multiplayer games in ocaml (coms 4995).",
           links: [{ label: "play it", href: "https://shainasahu.github.io/oxcaml/" }],
         },
       ],
