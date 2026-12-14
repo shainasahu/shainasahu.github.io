@@ -50,7 +50,7 @@ $("#hero").append(h("p", { class: "byline" }, data.byline), h("p", { class: "byl
 /* ── the paper: all four sections, one after another ───────── */
 
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const projects = {}; // "edtech/liana" → { li, btn, body }
+const projects = {}; // "edtech/liana" → { li, album }, for links straight to one item
 
 function renderMedia(m) {
   if (m.image) return h("figure", {}, h("img", { src: m.image, alt: m.alt || "", loading: "lazy" }), m.caption ? h("figcaption", {}, m.caption) : null);
@@ -75,60 +75,60 @@ function renderMedia(m) {
   return null;
 }
 
+// every item shows only what it has: name, then dates, role, text, links
+function renderItem(album, t) {
+  const key = `${album.id}/${slug(t.title)}`;
+  const paras = (t.text || "").split(/\n\s*\n/).filter(Boolean);
+  const links = t.links || [];
+  const li = h(
+    "li",
+    { id: key, class: "item" },
+    h(
+      "div",
+      { class: "p-head" },
+      h("span", { class: "p-title" }, t.title),
+      t.dates ? h("span", { class: "p-meta" }, t.dates) : null,
+      t.role ? h("span", { class: "p-role" }, t.role) : null
+    ),
+    paras.length || links.length || (t.media && t.media.length)
+      ? h(
+          "div",
+          { class: "p-body" },
+          ...(t.media || []).map(renderMedia),
+          ...paras.map((p) => h("p", {}, p)),
+          links.length
+            ? h("ul", { class: "p-links" }, links.map((l) => h("li", {}, h("a", { href: l.href, target: "_blank", rel: "noopener" }, `${l.label} ↗`))))
+            : null
+        )
+      : null
+  );
+  projects[key] = { li, album };
+  return li;
+}
+
 function renderPaper() {
   const sections = data.albums.map((album) => {
-    const list = h("ol", { class: "projects" });
+    const parts = [];
+    let list = null;
     album.tracks.forEach((t) => {
-      const key = `${album.id}/${slug(t.title)}`;
-      const head = [h("span", { class: "p-title" }, t.title), h("span", { class: "p-meta" }, t.meta || "")];
-      const summary = t.summary ? h("span", { class: "p-sum" }, t.summary) : null;
-      const paras = (t.notes || "").split(/\n\s*\n/).filter(Boolean);
-      const hasMore = paras.length || (t.links && t.links.length) || (t.media && t.media.length);
-      if (!hasMore) {
-        list.append(h("li", { id: key }, h("div", { class: "p-head static" }, ...head, summary)));
-        return;
+      if (t.group) {
+        parts.push(h("h3", { class: "p-group" }, t.group));
+        list = null;
       }
-      const body = h(
-        "div",
-        { class: "p-body", id: `body-${key}`, hidden: "" },
-        ...(t.media || []).map(renderMedia),
-        ...paras.map((p) => h("p", {}, p)),
-        t.links && t.links.length
-          ? h("ul", { class: "p-links" }, t.links.map((l) => h("li", {}, h("a", { href: l.href, target: "_blank", rel: "noopener" }, `${l.label} ↗`))))
-          : null
-      );
-      const btn = h(
-        "button",
-        { class: "p-head", type: "button", "aria-expanded": "false", "aria-controls": `body-${key}`, onclick: () => toggleProject(key) },
-        ...head,
-        h("span", { class: "p-chev", "aria-hidden": "true" }),
-        summary
-      );
-      const li = h("li", { id: key }, btn, body);
-      projects[key] = { li, btn, body, album };
-      list.append(li);
+      if (!list) parts.push((list = h("ol", { class: "projects" })));
+      list.append(renderItem(album, t));
     });
     return h(
       "section",
       { class: "sec", id: album.id, "data-id": album.id },
       h("h2", {}, album.title),
       album.blurb ? h("p", { class: "blurb" }, album.blurb) : null,
-      list
+      ...parts
     );
   });
   paperScroll.replaceChildren(...sections);
 }
 renderPaper();
-
-function toggleProject(key, open) {
-  const p = projects[key];
-  if (!p) return;
-  const isOpen = p.btn.getAttribute("aria-expanded") === "true";
-  const want = open ?? !isOpen;
-  p.btn.setAttribute("aria-expanded", String(want));
-  p.body.hidden = !want;
-  history.replaceState(null, "", `#${want ? key : p.album.id}`);
-}
 
 // which section is the reader in? the last one whose top has passed the upper third
 let jumping = 0; // while we scroll the paper ourselves, don't second-guess it
@@ -225,8 +225,7 @@ function selectAlbum(id, { scroll = false, project = null } = {}) {
   openPaper();
   setCurrent(album);
   const key = project && projects[`${id}/${project}`] ? `${id}/${project}` : null;
-  if (key) toggleProject(key, true);
-  else history.replaceState(null, "", `#${id}`);
+  history.replaceState(null, "", `#${key || id}`);
   const target = key ? projects[key].li : document.getElementById(id);
   jumping = Date.now() + 900;
   // first open: jump straight there; already reading: glide
