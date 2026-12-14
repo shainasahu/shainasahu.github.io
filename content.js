@@ -120,6 +120,7 @@ The long-term goal is to help children everywhere learn to speak the languages t
         {
           title: "Pearls of Wisdom",
           text: "A 60,000-word YA fantasy novel I wrote and self-published at 16.",
+          links: [{ label: "amazon", href: "https://www.amazon.in/dp/B0B728F7Y2" }],
         },
       ],
     },
