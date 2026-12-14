@@ -54,6 +54,21 @@ const projects = {}; // "edtech/liana" → { li, btn, body }
 
 function renderMedia(m) {
   if (m.image) return h("figure", {}, h("img", { src: m.image, alt: m.alt || "", loading: "lazy" }), m.caption ? h("figcaption", {}, m.caption) : null);
+  if (m.video)
+    return h(
+      "figure",
+      {},
+      h("video", {
+        src: m.video,
+        poster: m.poster || null,
+        controls: "",
+        preload: "none",
+        playsinline: "",
+        // the song pauses so the two don't play over each other
+        onplay: () => state.playing && spotify.controller && spotify.controller.pause(),
+      }),
+      m.caption ? h("figcaption", {}, m.caption) : null
+    );
   if (m.youtube)
     return h("div", { class: "embed" }, h("iframe", { src: `https://www.youtube-nocookie.com/embed/${m.youtube}`, title: m.caption || "video", allow: "fullscreen; picture-in-picture", loading: "lazy" }));
   if (m.embed) return h("div", { class: "embed" }, h("iframe", { src: m.embed, title: m.caption || "embed", allow: "fullscreen", loading: "lazy" }));
@@ -66,17 +81,18 @@ function renderPaper() {
     album.tracks.forEach((t) => {
       const key = `${album.id}/${slug(t.title)}`;
       const head = [h("span", { class: "p-title" }, t.title), h("span", { class: "p-meta" }, t.meta || "")];
+      const summary = t.summary ? h("span", { class: "p-sum" }, t.summary) : null;
       const paras = (t.notes || "").split(/\n\s*\n/).filter(Boolean);
       const hasMore = paras.length || (t.links && t.links.length) || (t.media && t.media.length);
       if (!hasMore) {
-        list.append(h("li", { id: key }, h("div", { class: "p-head static" }, ...head)));
+        list.append(h("li", { id: key }, h("div", { class: "p-head static" }, ...head, summary)));
         return;
       }
       const body = h(
         "div",
         { class: "p-body", id: `body-${key}`, hidden: "" },
-        ...paras.map((p) => h("p", {}, p)),
         ...(t.media || []).map(renderMedia),
+        ...paras.map((p) => h("p", {}, p)),
         t.links && t.links.length
           ? h("ul", { class: "p-links" }, t.links.map((l) => h("li", {}, h("a", { href: l.href, target: "_blank", rel: "noopener" }, `${l.label} ↗`))))
           : null
@@ -85,7 +101,8 @@ function renderPaper() {
         "button",
         { class: "p-head", type: "button", "aria-expanded": "false", "aria-controls": `body-${key}`, onclick: () => toggleProject(key) },
         ...head,
-        h("span", { class: "p-chev", "aria-hidden": "true" })
+        h("span", { class: "p-chev", "aria-hidden": "true" }),
+        summary
       );
       const li = h("li", { id: key }, btn, body);
       projects[key] = { li, btn, body, album };
@@ -152,6 +169,16 @@ function sizeSections() {
   paperScroll.style.setProperty("--sec-h", `${h}px`);
 }
 addEventListener("resize", sizeSections);
+
+// pictures and videos take up a whole number of ruled lines, so the text after them stays on the lines
+const snapFigures = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    target.style.marginBottom = "";
+    const h = target.getBoundingClientRect().height;
+    if (h) target.style.marginBottom = `${Math.ceil(h / LINE) * LINE - h + LINE}px`;
+  }
+});
+paperScroll.querySelectorAll(".p-body figure, .p-body .embed").forEach((f) => snapFigures.observe(f));
 
 // scroll position that puts an element one ruled line below the top of the paper
 function topOf(el) {
@@ -1520,4 +1547,5 @@ function canvas_ready() {
 
 // deep link: /#writer
 const [fromHash, fromProject] = decodeURIComponent(location.hash.slice(1)).split("/");
-if (fromHash) selectAlbum(fromHash, { project: fromProject || null });
+// a shared link (#student or #student/cleanhands) glides down to the desk and opens it there
+if (fromHash) selectAlbum(fromHash, { scroll: true, project: fromProject || null });

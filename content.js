@@ -1,7 +1,13 @@
 // ─────────────────────────────────────────────────────────────
 // Everything you'd want to edit lives in this file.
-// Anything in [square brackets] is a placeholder to replace.
 // (All text shows in lowercase on the site, whatever case you type.)
+//
+// Each project (a "track") can have:
+//   title, meta     the row on the paper (meta = role and dates)
+//   summary         one line that shows even when the project is closed
+//   notes           the story that opens on click; a blank line starts a new paragraph
+//   media           [{ image, alt, caption }] or [{ video, poster, caption }] or [{ youtube: "id" }]
+//   links           [{ label, href }]
 //
 // Songs: open the song in Spotify → Share → Copy Song Link.
 // The link looks like https://open.spotify.com/track/XXXXXXXX
@@ -11,7 +17,7 @@
 window.PORTFOLIO = {
   name: "Shaina Sahu",
   // what the cork board says (on phones, it shows as text instead)
-  greeting: "hi, i'm shaina",
+  greeting: "hi, i'm shaina!",
   byline: "building technology for education",
   byline2: "CS @ Columbia",
 
@@ -26,8 +32,7 @@ window.PORTFOLIO = {
     {
       id: "edtech",
       title: "Edtech",
-      blurb:
-        "I'm into how little kids learn, and into building the tools that help them. Two early-childhood projects, both in India.",
+      blurb: "I build learning tools for young kids.",
       // cover colours: background, text, pattern accent, record label
       colors: { bg: "#d98ca0", fg: "#fff4ef", accent: "#ffe0ea", label: "#f9d3de" },
       pattern: "dots",
@@ -36,43 +41,80 @@ window.PORTFOLIO = {
         {
           title: "Liana",
           meta: "Founder · Jul 2026 – now",
-          notes:
-            "An early-childhood English language learning product. 134 self-contained lessons, used daily by teachers with ~60 children. 3 school pilots so far, after customer discovery with 10+ schools. Now building an AI speech-analysis pipeline (Deepgram, Azure Pronunciation Assessment, spaCy) that tracks each child's progress from classroom audio, plus a test-verified content compiler (Node, 154 tests) that turns bilingual Hindi-English stories into playable lessons in one command.",
-          links: [],
+          summary: "An app that teaches preschoolers to speak English through stories. I'm the solo founder.",
+          notes: `Kids learn language fastest between 3 and 6, but most screen time at that age is entertainment, not learning. In India, many families speak Hindi at home and want their kids to grow up speaking English too.
+
+Liana started as a teacher-led web app for preschool classrooms. I built the content library: illustrated, animated lessons a teacher could play in class. I tested it in classrooms and talked to 10+ schools, parents and teachers.
+
+Now I'm building Liana at home: short story episodes with two characters, Luma and Mimo, that teach kids to hear and then speak English, with Hindi support. Parents can let the story play on its own, or read it aloud themselves. It's being tested at Little Ivy.`,
+          links: [{ label: "Liana for classrooms", href: "https://liana-classroom.pages.dev/" }],
         },
         {
           title: "Little Ivy",
           meta: "Founding team · Dec 2025 – now",
-          notes:
-            "A preschool in Jaipur that I helped launch in 7 months: hiring, admissions, curriculum, operations. Built its parent and teacher portal (Next.js, TypeScript, Supabase, Railway) to replace a paid Wix site: 75% of invited parents activated and 74% of progress updates were read. Cut media storage 83% and bandwidth ~90% to keep the school on free tiers, and automated admin work that saves staff ~4 hours a week.",
-          links: [],
+          summary: "A new preschool in Jaipur, India. I'm on the founding team and built its parent and teacher portal.",
+          notes: `I helped launch the school over 7 months, working on hiring, admissions, curriculum and operations. It opened with its first class of 15 students.
+
+I built the parent and teacher portal from scratch. It's used daily by 50+ parents and staff, and automates fee collection, student registration and teachers' daily class logs.
+
+I now lead its growth, including its social media.`,
+          links: [{ label: "Little Ivy", href: "https://www.littleivy.co.in/" }],
         },
       ],
     },
     {
       id: "student",
       title: "Student",
-      blurb: "Computer science at Columbia, in New York.",
+      blurb: "CS at Columbia, with one foot in the startup world.",
       colors: { bg: "#6b4677", fg: "#fbeaff", accent: "#d9b8ea", label: "#d9b8ea" },
       pattern: "plaid",
       song: { uri: "spotify:track:4HgReMuQv5J6XgrVVBMMIp", label: "falling in love · no na" },
       tracks: [
         {
           title: "Columbia University",
-          meta: "B.S. Computer Science · May 2027",
-          notes:
-            "GPA 3.7, Dean's List every semester. Favourite classes so far: data structures & algorithms, systems programming, computer architecture, complexity theory, machine learning, NLP, databases and quantum computing.",
+          meta: "SEAS · May 2027",
+          summary: "BS in Computer Science with a minor in Entrepreneurship and Innovation.",
+          notes: `Dean's List every semester. My coursework leans toward AI and systems: Machine Learning, Natural Language Processing, Databases, Systems Programming, and Data Structures and Algorithms.
+
+The Entrepreneurship and Innovation minor is where I learn the business side of what I build.`,
           links: [],
         },
         {
-          title: "Cursor Campus Lead",
-          meta: "2025 – 26",
-          notes: "",
+          title: "CleanHands",
+          meta: "Human-centered design · Fall 2026",
+          summary: "A concept for free sanitizer by every NYC subway car door, paid for by sponsors. Team project with Edie, Maxime and Yiling.",
+          media: [{ video: "media/cleanhands.mp4", poster: "media/cleanhands-poster.jpg", caption: "our pitch video" }],
+          notes: `Riders try to avoid subway poles, but hold on when the train shakes. All 5 riders we interviewed said so. Most carry sanitizer but forget it, and the existing 2020 station dispensers were hard to find and often empty.
+
+We designed CleanHands: a sealed steel unit by the doors of every car. A rider who paid a fare taps their card or phone for a touchless dose of foam, up to 3 per trip. A sanitizer brand supplies the gel, and ads from sponsors like health insurers pay for crews and repairs. London did something similar with Dettol.
+
+I interviewed riders, and I worked with the team on the design, prototype and pitch.
+
+Four daily riders rated it. They found it easy to understand (5.0 out of 5) and relevant (4.75), but less believable (3.5) and not very different (1.75). Their doubts led to three changes: a visible fill level with refill alerts, a bolted and sealed casing with a locked lid, and tap-to-dispense with a cap on doses.`,
+          links: [{ label: "pitch deck (pdf)", href: "media/cleanhands-deck.pdf" }],
+        },
+        {
+          title: "ADI",
+          meta: "Mentorship lead · 2025 – now",
+          summary: "Committee member and Mentorship Lead at ADI, Columbia's student tech and entrepreneurship club.",
+          notes: `I help run CodeCollab, ADI's program for students building startups and side projects.
+
+I set up a partnership with the Columbia Entrepreneurs Organization so CodeCollab's 12 teams could get feedback from MBA mentors, and I connect each team with its mentor.`,
           links: [],
         },
         {
-          title: "ADI mentorship lead",
-          meta: "2025 – now",
+          title: "Columbia in Tech",
+          meta: "Growth & community · 2026 – now",
+          summary: "Growth and community for Columbia in Tech, a community of Columbia alumni working in tech.",
+          notes: `I write Spotlights, short profiles of alumni based on interviews with them.
+
+I proposed and now write a series of researched posts for LinkedIn and Instagram, so the community has regular content.`,
+          links: [],
+        },
+        {
+          title: "Cursor",
+          meta: "Campus lead · 2025 – 26",
+          summary: "Cursor's campus lead at Columbia.",
           notes: "",
           links: [],
         },
@@ -81,63 +123,66 @@ window.PORTFOLIO = {
     {
       id: "writer",
       title: "Writer",
-      blurb: "A YA fantasy novel, written when I was sixteen, and a newsletter now.",
+      blurb: "I write about AI, tech and education, and I've written fiction since I was a kid.",
       colors: { bg: "#f7eadf", fg: "#5b3a5e", accent: "#5b3a5e", label: "#b57fb8" },
       pattern: "lines",
       song: { uri: "spotify:track:2MIpkAQVJqQIDf9k4YWoHR", label: "past life · ariana grande" },
       tracks: [
         {
+          title: "Substack",
+          meta: "Newsletter",
+          summary: "Long-form essays on AI, tech and education, plus stories from founders and builders.",
+          notes:
+            "I write about three things: AI and tech (startups, software engineering, company deep dives), what I'm learning while building in education, and interviews with founders and builders.",
+          links: [{ label: "read on substack", href: "https://shainasahu.substack.com" }],
+        },
+        {
           title: "Pearls of Wisdom",
           meta: "Novel · 2022",
-          notes:
-            "A young adult fantasy, published by Notion Press. Adelaide Mysfiere finds a mysterious pearl in the ruins of a castle in her hometown, and it leads her to a magical city where she becomes trapped.",
+          summary: "A 60,000-word YA fantasy novel I wrote and self-published at 16.",
+          notes: `Adelaide Mysfiere finds a mysterious pearl in the ruins of a castle in her hometown, and it leads her to a magical city where she becomes trapped.
+
+It helped me win my school's Writer of the Year award (the Bhupinder Hooja Trophy) in 2022.`,
           links: [
             { label: "Notion Press", href: "https://notionpress.com/in/read/pearls-of-wisdom-1370163/" },
             { label: "Amazon", href: "https://www.amazon.in/dp/B0B728F7Y2" },
           ],
-        },
-        {
-          title: "subpar substack",
-          meta: "Newsletter",
-          notes: "Where I write about AI, tech, art and whatever else I'm thinking about.",
-          links: [{ label: "Read on Substack", href: "https://shainasahu.substack.com" }],
         },
       ],
     },
     {
       id: "engineer",
       title: "Software Engineer",
-      blurb: "Full-stack, AI/ML and voice: I like building things people actually use.",
+      blurb: "I've built AI tools, web apps and backends for startups and for Columbia.",
       colors: { bg: "#3a2440", fg: "#fbe6ee", accent: "#f2a7c3", label: "#f2a7c3" },
       pattern: "grid",
       song: { uri: "spotify:track:69kOkLUCkxIZYexIgSG8rq", label: "get lucky · daft punk" },
       tracks: [
         {
-          title: "Columbia CS · AI Course Assistant",
-          meta: "Sep 2024 – May 2025",
-          notes:
-            "Software developer under Professor Vishal Misra. Led backend development of an AI course assistant, working with faculty across 4 departments through a beta with 70+ users. Designed the APIs and AWS infrastructure behind automated study guides and instructor analytics dashboards.",
-          links: [],
-        },
-        {
           title: "Network Tree",
           meta: "SWE intern · Jan – May 2025",
-          notes:
-            "A CRM startup in New York. Turned wireframes into 5+ production frontend modules and built 2 core user workflows (Next.js, MongoDB, Tailwind).",
+          summary: "Software engineer intern at a CRM startup in New York.",
+          notes: `I built 5+ frontend modules that went to production, turning wireframes into a working web app with a small engineering team.
+
+I built 2 core user workflows with Next.js, MongoDB and Tailwind CSS.`,
           links: [],
         },
         {
-          title: "HyreFox",
+          title: "HyreFox Consultants",
           meta: "SWE intern · Jun – Aug 2024",
-          notes:
-            "A recruitment marketplace in Jaipur. Built an AI interview-simulation prototype to test a new product idea (React, Node.js, Python, speech and language APIs), cutting iteration time ~30%.",
+          summary: "Software engineer intern at a recruitment startup in Jaipur.",
+          notes: `I built a prototype AI interview simulator to test a new product idea, with a React frontend, a Node.js and Python backend, and speech and language APIs.
+
+I cut development iteration time by about 30%.`,
           links: [],
         },
         {
-          title: "Toolbox",
-          meta: "",
-          notes:
-            "Python, TypeScript, JavaScript, Java, C, SQL · React, Next.js, Node.js, FastAPI · PyTorch, Hugging Face, OpenCV, YOLO · RAG, embeddings, LoRA, LLM evaluation · Postgres, Supabase, MongoDB, AWS, GCP, Docker.",
+          title: "Columbia Computer Science Department",
+          meta: "Software developer · Sep 2024 – May 2025",
+          summary: "Software developer on the AI Course Assistant, under Professor Vishal Misra.",
+          notes: `I led backend development of the AI Course Assistant, working with faculty across 4 departments. It went to a beta with 70+ users.
+
+I designed its APIs and built the AWS infrastructure that connects it to university systems, so it could generate study guides for students and analytics dashboards for instructors.`,
           links: [],
         },
       ],
